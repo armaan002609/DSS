@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { motion, useScroll, useSpring } from "motion/react";
 import { ArrowRight, Menu, ShoppingBag, X } from "lucide-react";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 import { useCart } from "@/context/CartContext";
 import { cn } from "@/lib/utils";
 
@@ -48,16 +49,10 @@ export function Navbar() {
         <div className="flex items-center justify-between gap-4">
           <Link
             to="/"
-            className="flex shrink-0 items-center gap-2.5 font-display text-base font-semibold tracking-tight text-ink sm:text-lg"
+            aria-label="Dark Space Security home"
+            className="flex shrink-0 items-center text-base font-bold sm:text-lg"
           >
-            <img
-              src="/images/white-logo.png"
-              alt="Dark Space Security logo"
-              className="h-7 w-auto object-contain"
-            />
-            <span>
-              DarkSpace<span className="text-signal-red">Security</span>
-            </span>
+            <BrandLogo />
           </Link>
 
           {/* Identical curved pale-grey stage pill echoing the Hero top nav */}

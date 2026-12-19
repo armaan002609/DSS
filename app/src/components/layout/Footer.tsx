@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { Mail, Phone, MapPin, MessageSquare } from "lucide-react";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 import { COMPANY_INFO } from "@/data/catalog";
 
 export function Footer() {
@@ -8,15 +9,8 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-6 py-14 sm:px-10 lg:px-16">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-4">
           <div className="space-y-3">
-            <Link to="/" className="flex items-center gap-2 font-display text-lg font-bold text-ink">
-              <img
-                src="/images/white-logo.png"
-                alt="Dark Space Security"
-                className="h-7 w-auto"
-              />
-              <span>
-                DarkSpace<span className="text-signal-red">Security</span>
-              </span>
+            <Link to="/" aria-label="Dark Space Security home" className="inline-flex items-center text-lg font-bold">
+              <BrandLogo />
             </Link>
             <p className="text-sm text-ink-muted">
               Practical cybersecurity training, engineering internships, and security assessment services.

@@ -23,49 +23,49 @@ colors:
   error: "#ff4d57"
 typography:
   display-xxl:
-    fontFamily: "Rethink Sans, system-ui, sans-serif"
+    fontFamily: "Sora, system-ui, sans-serif"
     fontSize: "5.75rem"
     fontWeight: 700
     lineHeight: 0.96
     letterSpacing: "-0.035em"
   display-xl:
-    fontFamily: "Rethink Sans, system-ui, sans-serif"
+    fontFamily: "Sora, system-ui, sans-serif"
     fontSize: "3.75rem"
     fontWeight: 700
     lineHeight: 1.02
     letterSpacing: "-0.03em"
   heading-lg:
-    fontFamily: "Rethink Sans, system-ui, sans-serif"
+    fontFamily: "Sora, system-ui, sans-serif"
     fontSize: "2.25rem"
     fontWeight: 600
     lineHeight: 1.12
     letterSpacing: "-0.025em"
   heading-md:
-    fontFamily: "Rethink Sans, system-ui, sans-serif"
+    fontFamily: "Sora, system-ui, sans-serif"
     fontSize: "1.375rem"
     fontWeight: 600
     lineHeight: 1.25
     letterSpacing: "-0.015em"
   body-lg:
-    fontFamily: "Archivo, system-ui, sans-serif"
+    fontFamily: "Golos Text, system-ui, sans-serif"
     fontSize: "1.125rem"
     fontWeight: 400
     lineHeight: 1.6
     letterSpacing: "0em"
   body-md:
-    fontFamily: "Archivo, system-ui, sans-serif"
+    fontFamily: "Golos Text, system-ui, sans-serif"
     fontSize: "1rem"
     fontWeight: 400
     lineHeight: 1.55
     letterSpacing: "0em"
   body-sm:
-    fontFamily: "Archivo, system-ui, sans-serif"
+    fontFamily: "Golos Text, system-ui, sans-serif"
     fontSize: "0.875rem"
     fontWeight: 400
     lineHeight: 1.5
     letterSpacing: "0em"
   label:
-    fontFamily: "Archivo, system-ui, sans-serif"
+    fontFamily: "Golos Text, system-ui, sans-serif"
     fontSize: "0.8125rem"
     fontWeight: 500
     lineHeight: 1.35
@@ -124,7 +124,7 @@ components:
 
 **Creative North Star: "Mission Control in Orbit"**
 
-Replacing generic dark SaaS card grids, Dark Space Security draws structural discipline from aerospace and tactical platforms (`spacex`, `x.ai`, and `palantir` in `.references/awesome-design-md/`): a deep space-black canvas (`#05060a`), full-bleed interactive 3D WebGL depth without boxy containment frames, dramatic monumental display typography (`Rethink Sans` up to `92px`), real domain photography chapters with clean directional scrims, and crisp `pill` action controls.
+Replacing generic dark SaaS card grids, Dark Space Security draws structural discipline from aerospace and tactical platforms (`spacex`, `x.ai`, and `palantir` in `.references/awesome-design-md/`): a deep space-black canvas (`#05060a`), interactive WebGL depth, architectural display typography (`Sora` + `Golos Text`), and crisp `pill` action controls.
 
 **Key Characteristics:**
 - Full-bleed edge-to-edge 3D WebGL hero stage and sweeping 3D Threat Intelligence Globe with floating translucent aerospace HUDs.
@@ -149,7 +149,7 @@ Replacing generic dark SaaS card grids, Dark Space Security draws structural dis
 
 ## Typography
 
-**Display / UI Body / Telemetry-Mono Fonts:** `Rethink Sans` for monumental display and section titles, `Archivo` for crisp readable body copy and controls, and `JetBrains Mono` (`tabular-nums`) for threat counters, clocks, CLI labs, and pricing.
+**Display / UI Body / Telemetry-Mono Fonts:** `Sora` for display titles and wordmark lockup, `Golos Text` for readable UI copy and controls, and `JetBrains Mono` (`tabular-nums`) for threat counters, clocks, CLI labs, and pricing.
 
 ## Layout
 

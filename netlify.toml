@@ -1,0 +1,51 @@
+[build]
+  command = "npm --prefix app ci && npm --prefix app run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[[redirects]]
+  from = "/Cyber-Security"
+  to = "/courses/cyber-security"
+  status = 301
+
+[[redirects]]
+  from = "/Ethical-Hacking"
+  to = "/courses/ethical-hacking"
+  status = 301
+
+[[redirects]]
+  from = "/Full-Stack-Development"
+  to = "/courses/full-stack-development"
+  status = 301
+
+[[redirects]]
+  from = "/Mobile-App-Development"
+  to = "/courses/mobile-app-development"
+  status = 301
+
+[[redirects]]
+  from = "/Privacy-Policy"
+  to = "/resources/privacy-policy"
+  status = 301
+
+[[redirects]]
+  from = "/Terms-Conditions"
+  to = "/resources/terms-conditions"
+  status = 301
+
+[[redirects]]
+  from = "/Who-We-Are"
+  to = "/resources/who-we-are"
+  status = 301
+
+[[redirects]]
+  from = "/Contact-Us"
+  to = "/contact"
+  status = 301
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

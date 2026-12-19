@@ -1,5 +1,6 @@
 import { Link, useLocation } from "react-router-dom";
 import { ArrowLeft, ArrowRight, ShoppingBag } from "lucide-react";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 import { useCart } from "@/context/CartContext";
 
 interface TopNotchedChromeProps {
@@ -38,15 +39,8 @@ export function TopNotchedChrome({ withBottomNotch = false }: TopNotchedChromePr
         </>
       )}
 
-      <Link className="nw-logo" to="/">
-        <img
-          src="/images/white-logo.png"
-          alt="Dark Space Security logo"
-          className="h-[calc(30*var(--u))] w-auto object-contain"
-        />
-        <span>
-          DarkSpace<span className="text-signal-red">Security</span>
-        </span>
+      <Link className="nw-logo" to="/" aria-label="Dark Space Security home">
+        <BrandLogo />
       </Link>
 
       <nav className="nw-nav-pill" aria-label="Hero primary navigation">

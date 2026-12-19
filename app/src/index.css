@@ -3,8 +3,8 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Rethink Sans", system-ui, -apple-system, sans-serif;
-  --font-sans: "Archivo", system-ui, -apple-system, sans-serif;
+  --font-display: "Sora", system-ui, -apple-system, sans-serif;
+  --font-sans: "Golos Text", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --color-canvas: #05060a;
@@ -407,18 +407,20 @@ body {
   background: radial-gradient(circle at 100% 0, transparent calc(32 * var(--u) - 0.5px), var(--color-canvas) calc(32 * var(--u)));
 }
 
+.font-wordmark {
+  font-family: var(--font-display);
+}
+
 .nw-logo {
   position: absolute;
-  left: calc(47 * var(--u));
-  top: calc(50 * var(--u));
+  left: calc(44 * var(--u));
+  top: calc(49 * var(--u));
   z-index: 3;
   display: inline-flex;
   align-items: center;
-  gap: calc(10 * var(--u));
   color: var(--color-ink);
-  font-size: calc(20 * var(--u));
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  font-size: calc(19.5 * var(--u));
+  font-weight: 700;
 }
 
 .nw-nav-pill {
@@ -1058,23 +1060,22 @@ body {
 
   .nw-logo {
     left: calc(14 * var(--u));
-    top: calc(16 * var(--u));
-    font-size: calc(15 * var(--u));
-    gap: calc(7 * var(--u));
+    top: calc(17 * var(--u));
+    font-size: calc(13 * var(--u));
   }
 
   .nw-top-actions {
-    right: calc(14 * var(--u));
+    right: calc(12 * var(--u));
     top: calc(13 * var(--u));
-    gap: calc(7 * var(--u));
+    gap: calc(6 * var(--u));
   }
 
   .nw-pill-secondary,
   .nw-pill-connect {
-    height: calc(34 * var(--u));
-    font-size: calc(13 * var(--u));
-    padding: 0 calc(12 * var(--u));
-    gap: calc(6 * var(--u));
+    height: calc(33 * var(--u));
+    font-size: calc(12 * var(--u));
+    padding: 0 calc(10 * var(--u));
+    gap: calc(5 * var(--u));
   }
 
   .nw-pill-connect .nw-circle {
