@@ -1,0 +1,16 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    
+    // Testing rules: Allow all authenticated users access to the syllabus folder
+    match /syllabuses/{fileName} {
+      allow read, write: if request.auth != null;
+    }
+
+    // Default: Allow admins full access
+    match /{allPaths=**} {
+      allow read, write: if request.auth != null && 
+        firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data.role in ['admin', 'Admin'];
+    }
+  }
+}

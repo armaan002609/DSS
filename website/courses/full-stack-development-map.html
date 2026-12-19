@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="theme-color" content="#050505">
+    <link rel="icon" type="image/png" href="../../images/favicon.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Full Stack Roadmap | DarkSpaceSecurity</title>
+
+    <!-- Global Styles -->
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="roadmap-page.css">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<!-- Starfield Background -->
+<canvas id="space-bg"></canvas>
+
+<!-- Vanta Background -->
+<div id="vanta-bg"></div>
+
+<!-- Custom Navigation Script (Injected via JS) -->
+<script src="../navbar.js"></script>
+
+<main class="page-content">
+    <section id="roadmap">
+        <h1 class="roadmap-title">Full Stack Development <span class="text-glow">Roadmap</span></h1>
+
+        <div class="roadmap-container">
+            <div class="line"></div>
+
+            <!-- STEP 1: HTML -->
+            <div class="roadmap-step left">
+                <div class="step-box">
+                    <h2>HTML</h2>
+                    <p>Building the skeleton of the web. Learn semantic tags, accessibility, and modern structure.</p>
+                </div>
+                <div class="dot"></div>
+            </div>
+
+            <!-- STEP 2: CSS -->
+            <div class="roadmap-step right">
+                <div class="step-box">
+                    <h2>CSS</h2>
+                    <p>Styling the web. Master Flexbox, CSS Grid, animations, and responsive design systems.</p>
+                </div>
+                <div class="dot"></div>
+            </div>
+
+            <!-- STEP 3: JavaScript -->
+            <div class="roadmap-step left">
+                <div class="step-box">
+                    <h2>JavaScript</h2>
+                    <p>The brain of the web. Async programming, ES6 features, logic building, and DOM manipulation.</p>
+                </div>
+                <div class="dot"></div>
+            </div>
+
+            <!-- CHECKPOINT 1 -->
+            <div class="checkpoint">
+                <div class="checkpoint-content">Checkpoint — Static Web Mastery</div>
+            </div>
+
+            <!-- STEP 4: Git -->
+            <div class="roadmap-step right">
+                <div class="step-box">
+                    <h2>Git & GitHub</h2>
+                    <p>Professional collaboration. Version control, branching strategies, and open-source workflows.</p>
+                </div>
+                <div class="dot"></div>
+            </div>
+
+            <!-- STEP 5: React -->
+            <div class="roadmap-step left">
+                <div class="step-box">
+                    <h2>React</h2>
+                    <p>Modern frontend. Component-based architecture, Hooks, State management, and SPA flows.</p>
+                </div>
+                <div class="dot"></div>
+            </div>
+
+            <!-- STEP 6: Tailwind -->
+            <div class="roadmap-step right">
+                <div class="step-box">
+                    <h2>Tailwind CSS</h2>
+                    <p>Rapid UI development. Utility-first styling for high-performance and scalable interfaces.</p>
+                </div>
+                <div class="dot"></div>
+            </div>
+
+            <!-- CHECKPOINT 2 -->
+            <div class="checkpoint">
+                <div class="checkpoint-content">Checkpoint — Frontend Engineering</div>
+            </div>
+
+            <!-- BACKEND SECTION -->
+            <h2 class="section-heading"><span>Backend Starts Here</span></h2>
+
+            <!-- STEP 7: Node.js -->
+            <div class="roadmap-step left">
+                <div class="step-box">
+                    <h2>Node.js</h2>
+                    <p>Server-side JavaScript. Building scalable architectures, event loops, and server logic.</p>
+                </div>
+                <div class="dot"></div>
+            </div>
+
+            <!-- STEP 8: REST APIs -->
+            <div class="roadmap-step right">
+                <div class="step-box">
+                    <h2>REST APIs</h2>
+                    <p>The bridge between systems. Design, build, and document secure backend endpoints.</p>
+                </div>
+                <div class="dot"></div>
+            </div>
+
+            <!-- STEP 9: Auth -->
+            <div class="roadmap-step left">
+                <div class="step-box">
+                    <h2>JWT Auth</h2>
+                    <p>Security at scale. Implementing token-based authentication and complex authorization flows.</p>
+                </div>
+                <div class="dot"></div>
+            </div>
+
+            <!-- STEP 10: PostgreSQL -->
+            <div class="roadmap-step right">
+                <div class="step-box">
+                    <h2>PostgreSQL</h2>
+                    <p>Data persistence. Relational schemas, complex queries, indexing, and data integrity.</p>
+                </div>
+                <div class="dot"></div>
+            </div>
+
+            <!-- CHECKPOINT 3 -->
+            <div class="checkpoint">
+                <div class="checkpoint-content">Checkpoint — Full CRUD Capability</div>
+            </div>
+
+            <!-- DEVOPS SECTION -->
+            <h2 class="section-heading"><span>DevOps Starts Here</span></h2>
+
+            <!-- STEP 11: Linux & AWS -->
+            <div class="roadmap-step left">
+                <div class="step-box">
+                    <h2>Linux & AWS</h2>
+                    <p>The backbone of deployment. Shell scripting, EC2, S3, and cloud infrastructure management.</p>
+                </div>
+                <div class="dot"></div>
+            </div>
+
+            <!-- STEP 12: IaC -->
+            <div class="roadmap-step right">
+                <div class="step-box">
+                    <h2>Terraform & Ansible</h2>
+                    <p>Automation first. Managing infrastructure-as-code and server configurations at scale.</p>
+                </div>
+                <div class="dot"></div>
+            </div>
+
+            <!-- FINAL CHECKPOINT -->
+            <div class="checkpoint">
+                <div class="checkpoint-content">Ultimate Goal — Production System</div>
+            </div>
+
+            <div style="text-align: center; margin-top: 50px;">
+                <button class="btn btn-solid" style="padding: 20px 50px; font-size: 1.2rem;">Enroll in the Journey</button>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- Floating WhatsApp -->
+<a href="https://wa.me/9459534453" class="whatsapp-float" target="_blank">
+    <i class="fa-brands fa-whatsapp"></i>
+</a>
+
+<!-- Essential Scripts -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js"></script>
+<script src="../../script.js"></script>
+
+<!-- Roadmap Reveal Script -->
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const steps = document.querySelectorAll('.roadmap-step');
+        
+        const revealOnScroll = () => {
+            steps.forEach(step => {
+                const stepTop = step.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (stepTop < windowHeight * 0.85) {
+                    step.classList.add('visible');
+                }
+            });
+        };
+
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll(); // Initial check
+    });
+</script>
+
+<script src="../footer.js"></script>
+</body>
+</html>
+

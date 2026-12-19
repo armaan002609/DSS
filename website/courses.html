@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="theme-color" content="#050505">
+    <link rel="icon" type="image/png" href="../images/favicon.png">
+    <link rel="apple-touch-icon" href="../images/logo.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Courses | DarkSpaceSecurity</title>
+
+    <!-- SEO & Social Media Metadata -->
+    <meta name="description" content="Explore professional courses in Cyber Security, Web Development, and AI. Industry-focused training for real-world skills.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Professional Tech Courses | DarkSpaceSecurity">
+    <meta property="og:description" content="Join 50,000+ students learning Cyber Security, AI, and Web Development.">
+    <meta property="og:image" content="../images/logo.png">
+
+    <!-- Global Theme -->
+    <link rel="stylesheet" href="../style.css">
+    
+    <!-- Courses Page CSS -->
+    <link rel="stylesheet" href="courses.css">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="offers.css">
+</head>
+
+<body>
+
+    <!-- Space Backgrounds from Global Theme -->
+    <canvas id="space-bg"></canvas>
+    <div id="vanta-bg"></div>
+
+    <!-- Dynamic Navbar -->
+    <script src="navbar.js"></script>
+
+    <main class="courses-main" style="padding-top: 80px;">
+
+        <!-- ================= HERO ================= -->
+        <section class="courses-hero">
+            <div class="courses-hero-content">
+                <h1>DSS <span>Professional Courses</span></h1>
+                <p>
+                    Industry-focused courses designed to build real-world skills
+                    in cybersecurity, development, and AI.
+                </p>
+            </div>
+        </section>
+
+        <!-- ================= COURSES ================= -->
+        <section class="courses-section container">
+            <h2>Explore <span>Our Programs</span></h2>
+
+            <div class="courses-page-grid">
+
+                <!-- COURSE -->
+                <div class="course-card">
+                    <i class="fa-solid fa-user-secret"></i>
+                    <h3>Ethical Hacking</h3>
+                    <p>
+                        Learn penetration testing, vulnerability assessment,
+                        reconnaissance, exploitation, and reporting.
+                    </p>
+                    <div class="btn-group">
+                        <a href="courses/ethical-hacking.html" class="course-btn outline">View Course</a>
+                        <button onclick="addToCartUI(event, 'Ethical Hacking', 15000, 'Program', 'eh_prog')" class="course-btn solid">Add to Cart</button>
+                    </div>
+                </div>
+
+                <!-- COURSE -->
+                <div class="course-card">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <h3>Cyber Security</h3>
+                    <p>
+                        Defensive security, SOC fundamentals, threat hunting,
+                        and incident response techniques.
+                    </p>
+                    <div class="btn-group">
+                        <a href="courses/cyber-security.html" class="course-btn outline">View Course</a>
+                        <button onclick="addToCartUI(event, 'Cyber Security', 15000, 'Program', 'cs_prog')" class="course-btn solid">Add to Cart</button>
+                    </div>
+                </div>
+
+                <!-- COURSE -->
+                <div class="course-card">
+                    <i class="fa-solid fa-code"></i>
+                    <h3>Full Stack Development</h3>
+                    <p>
+                        Build secure web applications using HTML, CSS,
+                        JavaScript, backend, and databases.
+                    </p>
+                    <div class="btn-group">
+                        <a href="courses/full-stack-development.html" class="course-btn outline">View Course</a>
+                        <button onclick="addToCartUI(event, 'Full Stack Development', 15000, 'Program', 'fs_prog')" class="course-btn solid">Add to Cart</button>
+                    </div>
+                </div>
+
+                <!-- COURSE -->
+                <div class="course-card">
+                    <i class="fa-solid fa-mobile-screen-button"></i>
+                    <h3>Mobile App Development</h3>
+                    <p>
+                        Design and develop Android & cross-platform apps
+                        with security best practices.
+                    </p>
+                    <div class="btn-group">
+                        <a href="courses/mobile-app-dev.html" class="course-btn outline">View Course</a>
+                        <button onclick="addToCartUI(event, 'Mobile App Development', 15000, 'Program', 'mad_prog')" class="course-btn solid">Add to Cart</button>
+                    </div>
+                </div>
+
+                <!-- COURSE -->
+                <div class="course-card">
+                    <i class="fa-solid fa-brain"></i>
+                    <h3>AI & Machine Learning</h3>
+                    <p>
+                        Learn AI fundamentals, ML models, data processing,
+                        and security use cases.
+                    </p>
+                    <div class="btn-group">
+                        <a href="courses/artificial-intelligence.html" class="course-btn outline">View Course</a>
+                        <button onclick="addToCartUI(event, 'Artificial Intelligence', 15000, 'Program', 'ai_prog')" class="course-btn solid">Add to Cart</button>
+                    </div>
+                </div>
+
+                <!-- COURSE -->
+                <div class="course-card">
+                    <i class="fa-solid fa-database"></i>
+                    <h3>Data Science</h3>
+                    <p>
+                        Statistics, data analysis, visualization,
+                        machine learning, and real-world projects.
+                    </p>
+                    <div class="btn-group">
+                        <a href="courses/data-science.html" class="course-btn outline">View Course</a>
+                        <button onclick="addToCartUI(event, 'Data Science', 15000, 'Program', 'ds_prog')" class="course-btn solid">Add to Cart</button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Global Footer -->
+    <script src="footer.js"></script>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/9459534453" class="whatsapp-float" target="_blank">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Essential Scripts for Global Theme -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js"></script>
+    <script src="../script.js"></script>
+    <script src="footer.js"></script>
+    <script type="module" src="offers.js"></script>
+
+</body>
+</html>

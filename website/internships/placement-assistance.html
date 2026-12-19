@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="theme-color" content="#050505">
+    <link rel="icon" type="image/png" href="../../images/favicon.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Placement Assistance | DarkSpaceSecurity</title>
+
+    <!-- GLOBAL CSS -->
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="internship.css">
+
+    <!-- ICONS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<!-- Standard Backgrounds -->
+<canvas id="space-bg"></canvas>
+<div id="vanta-bg"></div>
+
+<!-- Standard Navigation (Injected via JS) -->
+<script src="../navbar.js"></script>
+
+<!-- ================= HERO SECTION ================= -->
+<main class="page-content">
+    <section class="pt-hero">
+        <div class="pt-hero-text">
+            <h1 class="hero-title">Placement <span class="text-glow">Assistance</span></h1>
+            <p class="hero-desc">
+                Get career-ready with DSS placement assistance — resume polishing, interview preparation,
+                company shortlisting and live placement support to land your dream role.
+            </p>
+                                                                                                                                            <div class="hero-buttons">
+                    <button class="btn-solid auth-redirect-btn">Apply Now</button>
+                    <a href="../contact.html" class="btn-outline">Contact Us</a>
+                </div>
+        </div>
+        <div class="pt-hero-image">
+            <div class="dashboard-ui">
+                <img decoding="async" loading="lazy" src="../../images/placement-hero.jpg" alt="Placement" style="width: 100%; border-radius: 12px; box-shadow: 0 10px 30px rgba(255, 0, 0, 0.2);">
+            </div>
+        </div>
+    </section>
+
+    <!-- INTRO SECTION -->
+    <section class="va-intro pt-section">
+        <div class="va-content">
+            <div class="va-left">
+                <img decoding="async" loading="lazy" src="../../images/placement-intro.jpg" alt="Intro" class="glass-img">
+            </div>
+            <div class="va-right">
+                <h2 class="section-title">What is <span class="text-glow">Placement Assistance?</span></h2>
+                <p class="section-subtitle" style="margin-left: 0; text-align: left;">
+                    Placement Assistance at DSS is a structured service to help interns and learners transition from training to employment.
+                    We combine career coaching, technical mock interviews, and resume help.
+                </p>
+                <p class="section-subtitle" style="margin-left: 0; text-align: left;">
+                    Our placement team works with students to identify suitable roles, prepare for interviews, and connect candidates with elite hiring partners.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="va-services pt-section">
+        <h2 class="section-title text-center">Placement <span class="text-glow">Services</span></h2>
+        <p class="section-subtitle text-center">Support services designed to increase your hireability and confidence.</p>
+
+        <div class="grid-4-col">
+            <div class="feature-card">
+                <i class="fa-solid fa-file-lines icon-red"></i>
+                <h3>Resume Review</h3>
+                <p>Professional resume formatting, ATS optimization and portfolio polishing for modern hiring.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fa-solid fa-comments icon-red"></i>
+                <h3>Mock Interviews</h3>
+                <p>Technical & HR mock interviews with detailed feedback and performance scorecards.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fa-solid fa-graduation-cap icon-red"></i>
+                <h3>Career Coaching</h3>
+                <p>1:1 coaching to prepare your job search strategy and professional elevator pitch.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fa-solid fa-handshake icon-red"></i>
+                <h3>Offer Support</h3>
+                <p>Support on evaluating offers, salary negotiation, and onboarding formalities.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section class="va-services pt-section">
+        <h2 class="section-title text-center">Our <span class="text-glow">Placement Process</span></h2>
+        <div class="va-process-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; margin-top: 40px;">
+            <div class="feature-card">
+                <strong class="text-glow">01</strong>
+                <h3>Assessment</h3>
+                <p>We review your skills and create a tailored plan.</p>
+            </div>
+            <div class="feature-card">
+                <strong class="text-glow">02</strong>
+                <h3>Gap Mapping</h3>
+                <p>Identify critical gaps and arrange targeted upskilling.</p>
+            </div>
+            <div class="feature-card">
+                <strong class="text-glow">03</strong>
+                <h3>Mock Rounds</h3>
+                <p>Run full simulation interviews with feedback cycles.</p>
+            </div>
+            <div class="feature-card">
+                <strong class="text-glow">04</strong>
+                <h3>Matching</h3>
+                <p>Introduce candidates to relevant hiring partners.</p>
+            </div>
+            <div class="feature-card">
+                <strong class="text-glow">05</strong>
+                <h3>Onboarding</h3>
+                <p>Finalize joining and post-placement support.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- TOOLS marquee -->
+    <section class="pt-section text-center pt-tools-section">
+        <h2 class="section-title">Support <span class="text-glow">Platforms</span></h2>
+        <p class="section-subtitle">Platforms we use to track applications and mock interviews.</p>
+        
+        <div class="tools-marquee">
+            <div class="tools-track">
+                <div class="tool-item" onclick="openToolModal('linkedin')"><i class="fa-brands fa-linkedin"></i><span>LinkedIn</span></div>
+                <div class="tool-item" onclick="openToolModal('zoom')"><i class="fa-solid fa-video"></i><span>Zoom</span></div>
+                <div class="tool-item" onclick="openToolModal('hackerrank')"><i class="fa-solid fa-code-branch"></i><span>HackerRank</span></div>
+                <div class="tool-item" onclick="openToolModal('notion')"><i class="fa-solid fa-note-sticky"></i><span>Notion</span></div>
+                <div class="tool-item" onclick="openToolModal('trello')"><i class="fa-brands fa-trello"></i><span>Trello</span></div>
+                <div class="tool-item" onclick="openToolModal('google-drive')"><i class="fa-brands fa-google-drive"></i><span>G-Drive</span></div>
+                <!-- duplicates -->
+                <div class="tool-item" onclick="openToolModal('linkedin')"><i class="fa-brands fa-linkedin"></i><span>LinkedIn</span></div>
+                <div class="tool-item" onclick="openToolModal('zoom')"><i class="fa-solid fa-video"></i><span>Zoom</span></div>
+                <div class="tool-item" onclick="openToolModal('hackerrank')"><i class="fa-solid fa-code-branch"></i><span>HackerRank</span></div>
+                <div class="tool-item" onclick="openToolModal('notion')"><i class="fa-solid fa-note-sticky"></i><span>Notion</span></div>
+                <div class="tool-item" onclick="openToolModal('trello')"><i class="fa-brands fa-trello"></i><span>Trello</span></div>
+                <div class="tool-item" onclick="openToolModal('google-drive')"><i class="fa-brands fa-google-drive"></i><span>G-Drive</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="pt-section faq-section">
+        <h2 class="section-title text-center">Placement <span class="text-glow">FAQ</span></h2>
+        <p class="section-subtitle text-center">Answers to common placement related questions.</p>
+        
+        <div class="faq-accordion">
+            <div class="faq-item">
+                <div class="faq-header">
+                    <span>1. Who is eligible for assistance?</span>
+                    <i class="fas fa-plus"></i>
+                </div>
+                <div class="faq-content">
+                    <p>Students who complete their required internship projects and meet our minimum performance criteria are eligible for our placement support pipeline.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-header">
+                    <span>2. Do you guarantee jobs?</span>
+                    <i class="fas fa-plus"></i>
+                </div>
+                <div class="faq-content">
+                    <p>We do not guarantee jobs — we provide high-level support, referrals and direct employer introductions to maximize your hiring chances.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-header">
+                    <span>3. How long does support last?</span>
+                    <i class="fas fa-plus"></i>
+                </div>
+                <div class="faq-content">
+                    <p>Placement assistance is typically available for 6 months post-completion. Extended support can be discussed with your career coach.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal -->
+    <div id="toolModal" class="tool-modal">
+        <div class="tool-modal-content">
+            <span class="tool-close" onclick="closeToolModal()">&times;</span>
+            <div class="tool-modal-header">
+              <i id="modalIcon" class="fas fa-cog"></i>
+              <h2 id="modalTitle">Tool Name</h2>
+            </div>
+            <p id="modalDesc">Details about the tool will go here.</p>
+        </div>
+    </div>
+</main>
+
+<!-- WHATSAPP -->
+<a href="https://wa.me/9459534453" class="whatsapp-float" target="_blank">
+    <i class="fa-brands fa-whatsapp"></i>
+</a>
+
+<!-- Scripts -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js"></script>
+<script src="../../script.js"></script>
+<script src="internship.js"></script>
+
+
+<script type="module">
+    import { auth } from '../firebase-config.js';
+    import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+
+    let isLoggedIn = false;
+    onAuthStateChanged(auth, (user) => {
+        isLoggedIn = !!user;
+    });
+
+    document.addEventListener("DOMContentLoaded", () => {
+        const btn = document.querySelector('.auth-redirect-btn');
+        if(btn) {
+            btn.onclick = (e) => {
+                e.preventDefault();
+                if(isLoggedIn) {
+                    window.location.href = "../internship.html";
+                } else {
+                    window.location.href = "../login.html";
+                }
+            };
+        }
+    });
+</script>
+
+<script src="../footer.js"></script>
+</body>
+</html>
+

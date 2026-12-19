@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="theme-color" content="#050505">
+    <link rel="icon" type="image/png" href="../../images/favicon.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Team - DarkSpaceSecurity</title>
+
+    <!-- Global CSS -->
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="../internships/internship.css">
+
+    <!-- Page-Specific CSS -->
+    <link rel="stylesheet" href="team.css">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+
+<body>
+
+<!-- Starfield Background -->
+<canvas id="space-bg"></canvas>
+<div id="vanta-bg"></div>
+
+<!-- ================= NAVBAR ================= -->
+<script src="../navbar.js"></script>
+
+<main class="page-content team-content pt-page">
+    
+    <!-- ================= HERO SECTION ================= -->
+    <section class="pt-hero">
+        <div class="pt-hero-text">
+            <h1 class="hero-title">Our <span class="text-glow">Team</span></h1>
+            <p class="hero-desc">
+                Meet the passionate cybersecurity experts, AI engineers, full-stack developers,
+                data scientists, creative designers, and technical trainers who power  
+                DarkSpaceSecurity.
+            </p>
+
+            <div class="hero-buttons">
+                <button class="btn-solid" id="meetTeamBtn">Meet the Team</button>
+                <a href="../contact.html" class="btn-outline">Join Us</a>
+            </div>
+        </div>
+
+        <div class="pt-hero-image">
+            <div class="dashboard-ui" style="background: transparent; border: none; box-shadow: none; padding: 0; position: relative;">
+                
+                <!-- Team Metrics Card -->
+                <div class="dash-card float-1" style="width: 100%; max-width: 440px; text-align: left; padding: 25px; font-size: 0.95rem; line-height: 1.6; position: relative; z-index: 2;">
+                    <div style="display: flex; gap: 8px; margin-bottom: 20px;">
+                        <div style="width: 12px; height: 12px; border-radius: 50%; background: #ff5f56; box-shadow: 0 0 5px #ff5f56;"></div>
+                        <div style="width: 12px; height: 12px; border-radius: 50%; background: #ffbd2e; box-shadow: 0 0 5px #ffbd2e;"></div>
+                        <div style="width: 12px; height: 12px; border-radius: 50%; background: #27c93f; box-shadow: 0 0 5px #27c93f;"></div>
+                    </div>
+                    <div style="color: #e0e0e0;">
+                        <h4 style="color: #ff0000; margin-bottom: 10px; font-size: 1.1rem;"><i class="fas fa-users-cog"></i> Team Analytics</h4>
+                        <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #333; padding-bottom: 10px; margin-bottom: 10px;">
+                            <span>Active Projects</span>
+                            <span style="color: #ff0000; display:flex; align-items:center; gap:5px;">24 Live <i class="fas fa-project-diagram"></i></span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #333; padding-bottom: 10px; margin-bottom: 10px;">
+                            <span>Collaboration Score</span>
+                            <span style="color: #00ffcc;">9.8 / 10</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; padding-bottom: 5px;">
+                            <span>Uptime Contribution</span>
+                            <span style="color: #ffbd2e;">99.99% Guaranteed</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Floating Card 2 -->
+                <div class="dash-card float-2" style="position: absolute; bottom: -30px; right: -50px; width: 220px; z-index: 3;">
+                    <div class="dash-header"><i class="fas fa-brain text-red"></i> Expertise</div>
+                    <div class="dash-value text-red">Full <span class="trend up">Stack Ops</span></div>
+                </div>
+
+                <!-- Floating Card 3 -->
+                <div class="dash-card float-3" style="position: absolute; top: -20px; right: -60px; width: 200px; z-index: 1;">
+                    <div class="dash-header"><i class="fas fa-globe"></i> Coverage</div>
+                    <div class="dash-status">
+                        <div class="status-bar"><div class="status-fill" style="width: 95%; background: #ff0000;"></div></div>
+                        <span>Global Impact</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- INTRODUCTION SECTION -->
+    <section class="pt-section">
+        <div class="grid-overlay"></div>
+        <div class="pt-section-inner">
+            <h2 class="section-title text-center">The Minds Behind <span class="text-glow">DSS</span></h2>
+            <p class="section-subtitle text-center">
+                Our team consists of highly skilled professionals from cybersecurity, AI, software development,
+                and technical training — all dedicated to innovation, security and global impact.
+            </p>
+
+            <div class="grid-4-col">
+                <div class="feature-card">
+                    <i class="fa-solid fa-user-shield icon-red"></i>
+                    <h3>Cybersecurity Experts</h3>
+                    <p>Ethical hackers and penetration testers ensuring secure digital environments.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fa-solid fa-code icon-red"></i>
+                    <h3>Developers & Engineers</h3>
+                    <p>Full-stack developers, app engineers, and automation specialists.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fa-solid fa-brain icon-red"></i>
+                    <h3>AI & ML Professionals</h3>
+                    <p>AI researchers and ML engineers building cutting-edge intelligent solutions.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fa-solid fa-chalkboard-user icon-red"></i>
+                    <h3>Technical Trainers</h3>
+                    <p>Industry experts delivering hands-on training in cybersecurity and AI.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CORE TEAM SECTION -->
+    <section id="teamSection" class="pt-section">
+        <h2 class="section-title text-center">Our <span class="text-glow">Core Team</span></h2>
+        <p class="section-subtitle text-center">A strong team of innovators, thinkers, creators — dedicated to excellence.</p>
+
+        <div class="grid-4-col">
+            <div class="feature-card">
+                <i class="fa-solid fa-landmark icon-red"></i>
+                <h3>Anoop Kumar Sharma</h3>
+                <p>Chairman. Provides leadership, governance, and strategic oversight.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fa-solid fa-crown icon-red"></i>
+                <h3>Suman Sharma</h3>
+                <p>CEO. Leads company operations, execution, and overall business direction.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fa-solid fa-user-tie icon-red"></i>
+                <h3>Shubham Sharma</h3>
+                <p>Visionary leader driving innovation, strategy, and long-term growth.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fa-solid fa-lightbulb icon-red"></i>
+                <h3>Bunny Pathania</h3>
+                <p>Strategic Advisor. Provides business strategy, planning, and growth guidance.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fa-solid fa-user-gear icon-red"></i>
+                <h3>Rajat Sharma</h3>
+                <p>HR Director. Oversees talent management, recruitment, and organizational culture.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fa-solid fa-user-graduate icon-red"></i>
+                <h3>Nitika Sharma</h3>
+                <p>HR Manager. Manages employee relations and workforce development.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fa-solid fa-laptop-code icon-red"></i>
+                <h3>Shivam</h3>
+                <p>Full Stack Developer. Builds scalable web applications using modern technologies.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fa-solid fa-palette icon-red"></i>
+                <h3>Armaan</h3>
+                <p>Web Designer. Designs modern, responsive, and user-friendly web interfaces.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- TOOLS SECTION -->
+    <section class="pt-section text-center pt-tools-section">
+        <h2 class="section-title">Tools <span class="text-glow">We Use</span></h2>
+        <p class="section-subtitle">Our team works with the latest industry-standard tools and technologies.</p>
+        
+        <div class="tools-marquee">
+            <div class="tools-track">
+                <div class="tool-item" onclick="openToolModal('python')"><i class="fa-brands fa-python"></i><span>Python</span></div>
+                <div class="tool-item" onclick="openToolModal('react')"><i class="fa-brands fa-react"></i><span>React</span></div>
+                <div class="tool-item" onclick="openToolModal('linux')"><i class="fa-brands fa-linux"></i><span>Linux</span></div>
+                <div class="tool-item" onclick="openToolModal('metasploit')"><i class="fa-solid fa-shield-virus"></i><span>Metasploit</span></div>
+                <div class="tool-item" onclick="openToolModal('figma')"><i class="fa-brands fa-figma"></i><span>Figma</span></div>
+                <div class="tool-item" onclick="openToolModal('aws')"><i class="fa-brands fa-aws"></i><span>AWS</span></div>
+                <!-- duplicates -->
+                <div class="tool-item" onclick="openToolModal('python')"><i class="fa-brands fa-python"></i><span>Python</span></div>
+                <div class="tool-item" onclick="openToolModal('react')"><i class="fa-brands fa-react"></i><span>React</span></div>
+                <div class="tool-item" onclick="openToolModal('linux')"><i class="fa-brands fa-linux"></i><span>Linux</span></div>
+                <div class="tool-item" onclick="openToolModal('metasploit')"><i class="fa-solid fa-shield-virus"></i><span>Metasploit</span></div>
+                <div class="tool-item" onclick="openToolModal('figma')"><i class="fa-brands fa-figma"></i><span>Figma</span></div>
+                <div class="tool-item" onclick="openToolModal('aws')"><i class="fa-brands fa-aws"></i><span>AWS</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROCESS SECTION -->
+    <section class="pt-section">
+        <h2 class="section-title text-center">How We <span class="text-glow">Collaborate</span></h2>
+        <p class="section-subtitle text-center">A smooth, transparent workflow to ensure excellent teamwork and results.</p>
+
+        <div class="grid-4-col">
+            <div class="service-box">
+                <h3 style="color: #ff0000; font-size: 2rem; margin-bottom: 10px;">01</h3>
+                <h3>Team Planning</h3>
+                <p>We align responsibilities, timelines, and project goals within the team.</p>
+            </div>
+            <div class="service-box">
+                <h3 style="color: #ff0000; font-size: 2rem; margin-bottom: 10px;">02</h3>
+                <h3>Task Execution</h3>
+                <p>Each expert contributes with their specialized skillset to deliver quality output.</p>
+            </div>
+            <div class="service-box">
+                <h3 style="color: #ff0000; font-size: 2rem; margin-bottom: 10px;">03</h3>
+                <h3>Review & Testing</h3>
+                <p>Collaborative review ensures perfection, quality, and rigorous security.</p>
+            </div>
+            <div class="service-box">
+                <h3 style="color: #ff0000; font-size: 2rem; margin-bottom: 10px;">04</h3>
+                <h3>Project Delivery</h3>
+                <p>Final output is delivered with documentation, demos, and long-term support.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section class="pt-section faq-section">
+        <h2 class="section-title text-center">Team <span class="text-glow">FAQ</span></h2>
+        <p class="section-subtitle text-center">Frequently asked questions about our team.</p>
+        
+        <div class="faq-accordion">
+            <div class="faq-item">
+                <div class="faq-header">
+                    <span>1. How large is the DSS team?</span>
+                    <i class="fas fa-plus"></i>
+                </div>
+                <div class="faq-content">
+                    <p>We have a growing team of experts in security, development, AI, design and training.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-header">
+                    <span>2. Can I join the DSS team?</span>
+                    <i class="fas fa-plus"></i>
+                </div>
+                <div class="faq-content">
+                    <p>Yes — we regularly open internship and job positions for skilled individuals.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-header">
+                    <span>3. What skills does your team specialize in?</span>
+                    <i class="fas fa-plus"></i>
+                </div>
+                <div class="faq-content">
+                    <p>Cybersecurity, ethical hacking, AI/ML, full-stack development, UI/UX, cloud, and automation.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-header">
+                    <span>4. Do you offer collaboration?</span>
+                    <i class="fas fa-plus"></i>
+                </div>
+                <div class="faq-content">
+                    <p>Absolutely — we partner with colleges, startups, enterprises and global tech communities.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tool Modal -->
+    <div id="toolModal" class="tool-modal">
+        <div class="tool-modal-content">
+            <span class="tool-close" onclick="closeToolModal()">&times;</span>
+            <div class="tool-modal-header">
+              <i id="modalIcon" class="fas fa-cog"></i>
+              <h2 id="modalTitle">Tool Name</h2>
+            </div>
+            <p id="modalDesc">Details about the tool will go here.</p>
+        </div>
+    </div>
+</main>
+
+<!-- Floating WhatsApp -->
+<a href="https://wa.me/9459534453" class="whatsapp-float" target="_blank">
+    <i class="fa-brands fa-whatsapp"></i>
+</a>
+
+<!-- Essential Scripts -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js"></script>
+<script src="../../script.js"></script>
+<script type="module" src="../internships/internship.js"></script>
+
+<script>
+    // Smooth scroll for Meet the Team button
+    const meetTeamBtn = document.getElementById("meetTeamBtn");
+    const teamSection = document.getElementById("teamSection");
+    
+    if (meetTeamBtn && teamSection) {
+        meetTeamBtn.addEventListener("click", () => {
+            const navHeight = 80; // Standard navbar height
+            const targetPosition = teamSection.getBoundingClientRect().top + window.pageYOffset - navHeight - 10;
+            window.scrollTo({
+                top: targetPosition,
+                behavior: "smooth"
+            });
+        });
+    }
+</script>
+
+<script src="../footer.js"></script>
+</body>
+</html>
+

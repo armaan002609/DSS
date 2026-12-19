@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="theme-color" content="#050505">
+    <link rel="icon" type="image/png" href="../../images/favicon.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python with AI & ML | DarkSpaceSecurity</title>
+
+    <!-- Global Styles -->
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="../internships/internship.css">
+    <link rel="stylesheet" href="python-ai-ml.css">
+    <link rel="stylesheet" href="roadmap-section.css">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<!-- Starfield Background -->
+<canvas id="space-bg"></canvas>
+<div id="vanta-bg"></div>
+
+<!-- Global Navigation -->
+<script src="../navbar.js"></script>
+
+<!-- ================= HERO SECTION ================= -->
+<main class="page-content">
+    <section class="hero-container">
+        <div class="hero">
+            <div class="hero-left">
+                <h1>Python with <span class="text-glow">AI & ML</span></h1>
+                <p>
+                    Master the foundations of Artificial Intelligence and Machine Learning using Python. 
+                    From core algorithms and statistical modeling to building intelligent predictive systems.
+                </p>
+                                                                                                                                                <div class="hero-buttons">
+                    <button class="btn-solid buy-now-trigger">Enroll Now</button>
+                    <a href="#" class="btn-outline">Download Brochure</a>
+                </div>
+
+                <!-- Standard Buy Dropdown -->
+                <div class="buy-dropdown" id="buyDropdown">
+                    <div class="buy-option" data-duration="4" data-price="15000">
+                        <span>4 Weeks</span> <span>₹15,000 <i class="fas fa-chevron-right"></i></span>
+                    </div>
+                    <div class="buy-option" data-duration="8" data-price="25000">
+                        <span>8 Weeks</span> <span>₹25,000 <i class="fas fa-chevron-right"></i></span>
+                    </div>
+                    <div class="buy-option" data-duration="12" data-price="31000">
+                        <span>12 Weeks</span> <span>₹31,000 <i class="fas fa-chevron-right"></i></span>
+                    </div>
+                    <div class="buy-option" data-duration="24" data-price="50000">
+                        <span>24 Weeks</span> <span>₹50,000 <i class="fas fa-chevron-right"></i></span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-right">
+                <img decoding="async" loading="lazy" src="../../images/java.jpg" alt="Python AI ML Illustration">
+            </div>
+        </div>
+    </section>
+
+    <!-- INTRODUCTION SECTION -->
+    <section class="fs-intro pt-section">
+        <h2 class="section-title text-center">What You Will <span class="text-glow">Learn</span></h2>
+        <p class="section-subtitle text-center">
+            A fundamental journey into Python-driven AI and Machine Learning.
+        </p>
+
+        <div class="fs-features">
+            <div class="fs-card">
+                <i class="fa-brands fa-python"></i>
+                <h3>Python for AI</h3>
+                <p>NumPy, Pandas, and Matplotlib for efficient data manipulation and exploratory analysis.</p>
+            </div>
+            <div class="fs-card">
+                <i class="fa-solid fa-calculator"></i>
+                <h3>ML Algorithms</h3>
+                <p>Supervised and Unsupervised learning: Regression, Classification, Clustering, and Trees.</p>
+            </div>
+            <div class="fs-card">
+                <i class="fa-solid fa-vial"></i>
+                <h3>Model Evaluation</h3>
+                <p>Cross-validation, hyperparameter tuning, and understanding metrics like MSE and Accuracy.</p>
+            </div>
+            <div class="fs-card">
+                <i class="fa-solid fa-microchip"></i>
+                <h3>Intelligent Systems</h3>
+                <p>Building predictive models for finance, healthcare, and business automation.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section class="fs-services pt-section">
+        <h2 class="section-title text-center">Course <span class="text-glow">Curriculum</span></h2>
+        <p class="section-subtitle text-center">Four foundational modules to master AI & ML with Python.</p>
+
+        <div class="fs-services-grid">
+            <div class="fs-service-box">
+                <i class="fa-brands fa-python icon-red"></i>
+                <h3>Module 01: Python Foundations</h3>
+                <p>Basic to advanced Python, focusing on libraries essential for AI & ML.</p>
+            </div>
+            <div class="fs-service-box">
+                <i class="fa-solid fa-chart-line icon-red"></i>
+                <h3>Module 02: Stats & Probability</h3>
+                <p>The core mathematical foundations required to understand ML algorithms.</p>
+            </div>
+            <div class="fs-service-box">
+                <i class="fa-solid fa-robot icon-red"></i>
+                <h3>Module 03: Machine Learning</h3>
+                <p>Hands-on implementation of core ML algorithms using Scikit-Learn.</p>
+            </div>
+            <div class="fs-service-box">
+                <i class="fa-solid fa-project-diagram icon-red"></i>
+                <h3>Module 04: Real-World ML</h3>
+                <p>End-to-end ML project: from data cleaning to predictive modeling.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- TECHNOLOGIES marquee -->
+    <section class="pt-section text-center pt-tools-section">
+        <h2 class="section-title">Machine Learning <span class="text-glow">Stack</span></h2>
+        <div class="tools-marquee">
+            <div class="tools-track">
+                <div class="tool-item" onclick="openToolModal('python')"><i class="fa-brands fa-python"></i><span>Python</span></div>
+                <div class="tool-item" onclick="openToolModal('scikit')"><i class="fa-solid fa-microchip"></i><span>Scikit-Learn</span></div>
+                <div class="tool-item" onclick="openToolModal('pandas')"><i class="fa-solid fa-table"></i><span>Pandas</span></div>
+                <div class="tool-item" onclick="openToolModal('numpy')"><i class="fa-solid fa-calculator"></i><span>NumPy</span></div>
+                <div class="tool-item" onclick="openToolModal('jupyter')"><i class="fa-solid fa-code"></i><span>Jupyter</span></div>
+                <!-- duplicates -->
+                <div class="tool-item" onclick="openToolModal('python')"><i class="fa-brands fa-python"></i><span>Python</span></div>
+                <div class="tool-item" onclick="openToolModal('scikit')"><i class="fa-solid fa-microchip"></i><span>Scikit-Learn</span></div>
+                <div class="tool-item" onclick="openToolModal('pandas')"><i class="fa-solid fa-table"></i><span>Pandas</span></div>
+                <div class="tool-item" onclick="openToolModal('numpy')"><i class="fa-solid fa-calculator"></i><span>NumPy</span></div>
+                <div class="tool-item" onclick="openToolModal('jupyter')"><i class="fa-solid fa-code"></i><span>Jupyter</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DETAILS SECTION -->
+    <section class="fs-process pt-section">
+        <h2 class="section-title text-center">Course <span class="text-glow">Details</span></h2>
+        <div class="fs-process-steps">
+            <div class="step-box">
+                <span class="step-number">01</span>
+                <h3>Duration: 8 Weeks</h3>
+                <p>Interactive sessions focused on practical algorithm implementation.</p>
+            </div>
+            <div class="step-box">
+                <span class="step-number">02</span>
+                <h3>Pre-reqs: Basic Programming</h3>
+                <p>Minimal programming knowledge needed; we start from Python basics.</p>
+            </div>
+            <div class="step-box">
+                <span class="step-number">03</span>
+                <h3>Capstone Project</h3>
+                <p>Build a predictive ML system from scratch using a real-world dataset.</p>
+            </div>
+            <div class="step-box">
+                <span class="step-number">04</span>
+                <h3>Certification</h3>
+                <p>Professional Certification in Python for AI & Machine Learning.</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ================= ROADMAP PREVIEW SECTION ================= -->
+    <section class="roadmap-preview-section pt-section">
+        <div class="roadmap-preview-container">
+            <h2 class="section-title text-center">Learning <span class="text-glow">Roadmap</span></h2>
+            <p class="section-subtitle text-center">Your step-by-step path to mastering Python and Machine Learning.</p>
+            
+            <div class="roadmap-timeline-line"></div>
+            
+            <div class="roadmap-preview-items">
+                <div class="roadmap-preview-item">
+                    <div class="roadmap-central-dot"></div>
+                    <div class="roadmap-content-box">
+                        <h3>Python Fundamentals</h3>
+                        <p>Master Python programming, data structures, and essential libraries like NumPy and Pandas.</p>
+                    </div>
+                </div>
+                
+                <div class="roadmap-preview-item">
+                    <div class="roadmap-central-dot"></div>
+                    <div class="roadmap-content-box">
+                        <h3>Machine Learning Algorithms</h3>
+                        <p>Deep dive into Regression, Classification, Clustering, and model evaluation techniques.</p>
+                    </div>
+                </div>
+                
+                <div class="roadmap-preview-item">
+                    <div class="roadmap-central-dot"></div>
+                    <div class="roadmap-content-box">
+                        <h3>Real-World Projects</h3>
+                        <p>Apply your skills to build and deploy predictive models using industry-standard datasets.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="roadmap-cta">
+                <a href="python-ai-ml-map.html" target="_blank" class="btn-outline">View Detailed Roadmap</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section class="fs-faq pt-section">
+        <h2 class="section-title text-center">Python AI & ML <span class="text-glow">FAQ</span></h2>
+        <div class="faq-accordion">
+            <div class="faq-item">
+                <div class="faq-header">
+                    <span>1. Is this course math-heavy?</span>
+                    <i class="fas fa-plus"></i>
+                </div>
+                <div class="faq-content">
+                    <p>We focus on implementation. We explain the intuition behind math, but you won't be doing manual derivations.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-header">
+                    <span>2. Can I apply this to my business?</span>
+                    <i class="fas fa-plus"></i>
+                </div>
+                <div class="faq-content">
+                    <p>Absolutely. The course focuses on building predictive systems that can be applied to sales, finance, and operations.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-header">
+                    <span>3. What libraries will I learn?</span>
+                    <i class="fas fa-plus"></i>
+                </div>
+                <div class="faq-content">
+                    <p>Scikit-Learn, Pandas, NumPy, and Matplotlib are the core libraries covered in this curriculum.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tool Modal -->
+    <div id="toolModal" class="tool-modal">
+        <div class="tool-modal-content">
+            <span class="tool-close" onclick="closeToolModal()">&times;</span>
+            <div class="tool-modal-header">
+              <i id="modalIcon" class="fas fa-cog"></i>
+              <h2 id="modalTitle">Tool Name</h2>
+            </div>
+            <p id="modalDesc">Details about the tool will go here.</p>
+        </div>
+    </div>
+</main>
+
+<!-- Floating WhatsApp -->
+<a href="https://wa.me/9459534453" class="whatsapp-float" target="_blank">
+    <i class="fa-brands fa-whatsapp"></i>
+</a>
+
+<!-- Essential Scripts -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js"></script>
+<script src="../../script.js"></script>
+<script src="../internships/internship.js"></script>
+
+<script>
+    // Initialize standard buy flow
+    initBuyDropdown('python-ai-ml-course');
+</script>
+
+<script src="../footer.js"></script>
+</body>
+</html>
+

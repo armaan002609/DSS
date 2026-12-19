@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="theme-color" content="#050505">
+    <link rel="icon" type="image/png" href="../../images/favicon.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Science Course | DarkSpaceSecurity</title>
+
+    <!-- Global Styles -->
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="../internships/internship.css">
+    <link rel="stylesheet" href="data-science.css">
+    <link rel="stylesheet" href="roadmap-section.css">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<!-- Starfield Background -->
+<canvas id="space-bg"></canvas>
+<div id="vanta-bg"></div>
+
+<!-- Global Navigation -->
+<script src="../navbar.js"></script>
+
+<!-- ================= HERO SECTION ================= -->
+<main class="page-content">
+    <section class="hero-container">
+        <div class="hero">
+            <div class="hero-left">
+                <h1>Data <span class="text-glow">Science</span></h1>
+                <p>
+                    Become a full-stack Data Scientist. Master the end-to-end pipeline: from data 
+                    engineering and statistical modeling to machine learning and production deployment.
+                </p>
+                                                                                                                                                <div class="hero-buttons">
+                    <button class="btn-solid buy-now-trigger">Enroll Now</button>
+                    <a href="#" class="btn-outline">Download Brochure</a>
+                </div>
+
+                <!-- Standard Buy Dropdown -->
+                <div class="buy-dropdown" id="buyDropdown">
+                    <div class="buy-option" data-duration="4" data-price="15000">
+                        <span>4 Weeks</span> <span>₹15,000 <i class="fas fa-chevron-right"></i></span>
+                    </div>
+                    <div class="buy-option" data-duration="8" data-price="25000">
+                        <span>8 Weeks</span> <span>₹25,000 <i class="fas fa-chevron-right"></i></span>
+                    </div>
+                    <div class="buy-option" data-duration="12" data-price="31000">
+                        <span>12 Weeks</span> <span>₹31,000 <i class="fas fa-chevron-right"></i></span>
+                    </div>
+                    <div class="buy-option" data-duration="24" data-price="50000">
+                        <span>24 Weeks</span> <span>₹50,000 <i class="fas fa-chevron-right"></i></span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-right">
+                <img decoding="async" loading="lazy" src="../../images/live-projects-hero.jpg" alt="Data Science Illustration">
+            </div>
+        </div>
+    </section>
+
+    <!-- INTRODUCTION SECTION -->
+    <section class="fs-intro pt-section">
+        <h2 class="section-title text-center">What You Will <span class="text-glow">Learn</span></h2>
+        <p class="section-subtitle text-center">
+            A comprehensive curriculum covering the entire data science lifecycle.
+        </p>
+
+        <div class="fs-features">
+            <div class="fs-card">
+                <i class="fa-solid fa-flask"></i>
+                <h3>Statistical Analysis</h3>
+                <p>In-depth statistics, probability, hypothesis testing and data-driven storytelling.</p>
+            </div>
+            <div class="fs-card">
+                <i class="fa-solid fa-microchip"></i>
+                <h3>Machine Learning</h3>
+                <p>Building, tuning, and evaluating predictive models for real-world business problems.</p>
+            </div>
+            <div class="fs-card">
+                <i class="fa-solid fa-vial-circle-check"></i>
+                <h3>Big Data & SQL</h3>
+                <p>Handling large datasets using SQL, Spark, and cloud-based data environments.</p>
+            </div>
+            <div class="fs-card">
+                <i class="fa-solid fa-rocket"></i>
+                <h3>Production ML</h3>
+                <p>Deploying models as APIs using FastAPI, Docker, and monitoring model performance.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section class="fs-services pt-section">
+        <h2 class="section-title text-center">Course <span class="text-glow">Curriculum</span></h2>
+        <p class="section-subtitle text-center">Four intensive modules to master the science of data.</p>
+
+        <div class="fs-services-grid">
+            <div class="fs-service-box">
+                <i class="fa-solid fa-database icon-red"></i>
+                <h3>Module 01: Data Engineering</h3>
+                <p>SQL, data pipelines, ETL processes, and handling unstructured data.</p>
+            </div>
+            <div class="fs-service-box">
+                <i class="fa-solid fa-chart-area icon-red"></i>
+                <h3>Module 02: Advanced EDA</h3>
+                <p>Exploratory Data Analysis, Feature Engineering, and Advanced Visualization.</p>
+            </div>
+            <div class="fs-service-box">
+                <i class="fa-solid fa-robot icon-red"></i>
+                <h3>Module 03: Machine Learning</h3>
+                <p>Supervised, Unsupervised, Ensemble methods, and Model Optimization.</p>
+            </div>
+            <div class="fs-service-box">
+                <i class="fa-solid fa-cloud-arrow-up icon-red"></i>
+                <h3>Module 04: ML in Production</h3>
+                <p>API development, Model Serving, MLOps, and CI/CD for Data Science.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- TECHNOLOGIES marquee -->
+    <section class="pt-section text-center pt-tools-section">
+        <h2 class="section-title">The Science <span class="text-glow">Stack</span></h2>
+        <div class="tools-marquee">
+            <div class="tools-track">
+                <div class="tool-item" onclick="openToolModal('python')"><i class="fa-brands fa-python"></i><span>Python</span></div>
+                <div class="tool-item" onclick="openToolModal('scikit')"><i class="fa-solid fa-microchip"></i><span>Scikit-Learn</span></div>
+                <div class="tool-item" onclick="openToolModal('pandas')"><i class="fa-solid fa-table"></i><span>Pandas</span></div>
+                <div class="tool-item" onclick="openToolModal('sql')"><i class="fa-solid fa-database"></i><span>SQL</span></div>
+                <div class="tool-item" onclick="openToolModal('docker')"><i class="fa-brands fa-docker"></i><span>Docker</span></div>
+                <!-- duplicates -->
+                <div class="tool-item" onclick="openToolModal('python')"><i class="fa-brands fa-python"></i><span>Python</span></div>
+                <div class="tool-item" onclick="openToolModal('scikit')"><i class="fa-solid fa-microchip"></i><span>Scikit-Learn</span></div>
+                <div class="tool-item" onclick="openToolModal('pandas')"><i class="fa-solid fa-table"></i><span>Pandas</span></div>
+                <div class="tool-item" onclick="openToolModal('sql')"><i class="fa-solid fa-database"></i><span>SQL</span></div>
+                <div class="tool-item" onclick="openToolModal('docker')"><i class="fa-brands fa-docker"></i><span>Docker</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DETAILS SECTION -->
+    <section class="fs-process pt-section">
+        <h2 class="section-title text-center">Course <span class="text-glow">Details</span></h2>
+        <div class="fs-process-steps">
+            <div class="step-box">
+                <span class="step-number">01</span>
+                <h3>Duration: 12 Weeks</h3>
+                <p>Intensive program with 200+ hours of learning and practice.</p>
+            </div>
+            <div class="step-box">
+                <span class="step-number">02</span>
+                <h3>Pre-reqs: Programming</h3>
+                <p>Basic Python/R and high-school math recommended.</p>
+            </div>
+            <div class="step-box">
+                <span class="step-number">03</span>
+                <h3>Capstone Project</h3>
+                <p>End-to-end Data Science project: From data scrape to ML deployment.</p>
+            </div>
+            <div class="step-box">
+                <span class="step-number">04</span>
+                <h3>Certification</h3>
+                <p>Full Professional Data Science Certification + Job Prep.</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ================= ROADMAP PREVIEW SECTION ================= -->
+    <section class="roadmap-preview-section pt-section">
+        <div class="roadmap-preview-container">
+            <h2 class="section-title text-center">Learning <span class="text-glow">Roadmap</span></h2>
+            <p class="section-subtitle text-center">Your step-by-step path to becoming a Data Scientist.</p>
+            
+            <div class="roadmap-timeline-line"></div>
+            
+            <div class="roadmap-preview-items">
+                <div class="roadmap-preview-item">
+                    <div class="roadmap-central-dot"></div>
+                    <div class="roadmap-content-box">
+                        <h3>Data Engineering</h3>
+                        <p>Master SQL, ETL processes, and handling large-scale data architecture.</p>
+                    </div>
+                </div>
+                
+                <div class="roadmap-preview-item">
+                    <div class="roadmap-central-dot"></div>
+                    <div class="roadmap-content-box">
+                        <h3>Statistical Modeling</h3>
+                        <p>Advanced EDA, Machine Learning algorithms, and model optimization techniques.</p>
+                    </div>
+                </div>
+                
+                <div class="roadmap-preview-item">
+                    <div class="roadmap-central-dot"></div>
+                    <div class="roadmap-content-box">
+                        <h3>MLOps & Production</h3>
+                        <p>Deploy models as scalable APIs and manage the full ML lifecycle in production.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="roadmap-cta">
+                <a href="data-science-map.html" target="_blank" class="btn-outline">View Detailed Roadmap</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section class="fs-faq pt-section">
+        <h2 class="section-title text-center">Data Science <span class="text-glow">FAQ</span></h2>
+        <div class="faq-accordion">
+            <div class="faq-item">
+                <div class="faq-header">
+                    <span>1. What math skills are required?</span>
+                    <i class="fas fa-plus"></i>
+                </div>
+                <div class="faq-content">
+                    <p>Basic understanding of statistics, algebra, and calculus is helpful, but we cover the essentials.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-header">
+                    <span>2. Is this course for beginners?</span>
+                    <i class="fas fa-plus"></i>
+                </div>
+                <div class="faq-content">
+                    <p>It starts from basics but moves quickly into advanced concepts. Some programming familiarity is recommended.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-header">
+                    <span>3. Do you help with job placements?</span>
+                    <i class="fas fa-plus"></i>
+                </div>
+                <div class="faq-content">
+                    <p>Yes, we offer portfolio reviews, resume building, and mock interviews as part of the job prep module.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tool Modal -->
+    <div id="toolModal" class="tool-modal">
+        <div class="tool-modal-content">
+            <span class="tool-close" onclick="closeToolModal()">&times;</span>
+            <div class="tool-modal-header">
+              <i id="modalIcon" class="fas fa-cog"></i>
+              <h2 id="modalTitle">Tool Name</h2>
+            </div>
+            <p id="modalDesc">Details about the tool will go here.</p>
+        </div>
+    </div>
+    
+
+</main>
+
+<!-- Floating WhatsApp -->
+<a href="https://wa.me/9459534453" class="whatsapp-float" target="_blank">
+    <i class="fa-brands fa-whatsapp"></i>
+</a>
+
+<!-- Essential Scripts -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js"></script>
+<script src="../../script.js"></script>
+<script src="../internships/internship.js"></script>
+
+<script>
+    // Initialize standard buy flow
+    initBuyDropdown('data-science-course');
+</script>
+
+<script src="../footer.js"></script>
+</body>
+</html>
+

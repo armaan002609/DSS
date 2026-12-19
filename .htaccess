@@ -1,0 +1,74 @@
+# DarkSpaceSecurity - Hardened Routing & 404 Fix
+# Place this file in the root directory (public_html)
+
+RewriteEngine On
+RewriteBase /
+
+# 1. Redirect old search engine paths to the new 'website/' folder
+# This ensures that links from Google (like /Cyber-Security) don't 404
+
+# Map Courses
+RewriteRule ^Cyber-Security$ website/courses/cyber-security.html [L,NC]
+RewriteRule ^Ethical-Hacking$ website/courses/ethical-hacking.html [L,NC]
+RewriteRule ^Full-Stack-Development$ website/courses/full-stack-development.html [L,NC]
+RewriteRule ^Mobile-App-Development$ website/courses/mobile-app-dev.html [L,NC]
+
+# Map Resources & Legal
+RewriteRule ^Privacy-Policy$ website/resources/privacy-policy.html [L,NC]
+RewriteRule ^Terms-Conditions$ website/resources/terms-condition.html [L,NC]
+RewriteRule ^Who-We-Are$ website/resources/who-we-are.html [L,NC]
+RewriteRule ^Contact-Us$ website/contact.html [L,NC]
+
+# 2. Allow clean URLs (Remove .html extension and website/ prefix)
+# If a user visits /courses, show /website/courses.html
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{DOCUMENT_ROOT}/website/%{REQUEST_URI}.html -f
+RewriteRule ^(.*)$ website/$1.html [L]
+
+# Handle Services
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{DOCUMENT_ROOT}/website/services/%{REQUEST_URI}.html -f
+RewriteRule ^(.*)$ website/services/$1.html [L]
+
+# Handle Internships
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{DOCUMENT_ROOT}/website/internships/%{REQUEST_URI}.html -f
+RewriteRule ^(.*)$ website/internships/$1.html [L]
+
+# Handle Courses Subfolder
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{DOCUMENT_ROOT}/website/courses/%{REQUEST_URI}.html -f
+RewriteRule ^(.*)$ website/courses/$1.html [L]
+
+# 3. Fallback: If nothing works, check the website/ directory
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_URI} !^/website/
+RewriteRule ^(.*)$ website/$1 [L]
+
+# 4. Custom Error Document
+ErrorDocument 404 /index.html
+
+# 5. Developer Cache Busting (Ensure new changes are visible immediately)
+<IfModule mod_expires.c>
+    ExpiresActive On
+    # Do not cache HTML, CSS, or JS files
+    ExpiresByType text/html "access plus 0 seconds"
+    ExpiresByType text/css "access plus 0 seconds"
+    ExpiresByType application/javascript "access plus 0 seconds"
+    ExpiresByType application/x-javascript "access plus 0 seconds"
+</IfModule>
+
+<IfModule mod_headers.c>
+    # Force browsers to re-validate assets on every request
+    <FilesMatch "\.(html|css|js)$">
+        Header set Cache-Control "max-age=0, no-cache, no-store, must-revalidate"
+        Header set Pragma "no-cache"
+        Header set Expires "0"
+    </FilesMatch>
+</IfModule>
+

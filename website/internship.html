@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="theme-color" content="#050505">
+    <link rel="icon" type="image/png" href="../images/favicon.png">
+    <link rel="apple-touch-icon" href="../images/logo.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Internship Programs | DarkSpaceSecurity</title>
+    
+    <!-- SEO & Social Media Metadata -->
+    <meta name="description" content="Gain hands-on experience with real-world projects and live simulations. Launch your tech career with DarkSpaceSecurity Internships.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Internship Programs | DarkSpaceSecurity">
+    <meta property="og:description" content="Premium Cyber Security and Tech Internships with real-world project exposure.">
+    <meta property="og:image" content="../images/logo.png">
+    
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Course",
+      "name": "Cyber Security Internship",
+      "description": "Gain hands-on experience in Cyber Security, Full Stack, and AI.",
+      "provider": {
+        "@type": "Organization",
+        "name": "DarkSpaceSecurity",
+        "logo": "https://darkspacesecurity.com/images/logo.png"
+      }
+    }
+    </script>
+    
+    <!-- Global Theme -->
+    <link rel="stylesheet" href="../style.css">
+    
+    <!-- Internship Page CSS -->
+    <link rel="stylesheet" href="internship.css">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="offers.css">
+</head>
+<body>
+
+    <!-- Space Backgrounds from Global Theme -->
+    <canvas id="space-bg"></canvas>
+    <div id="vanta-bg"></div>
+
+    <!-- Dynamic Navbar -->
+    <script src="navbar.js"></script>
+
+    <!-- Main Content Wrapper to handle scrolling cleanly beneath navbar -->
+    <main class="internship-main" style="padding-top: 80px;">
+
+        <!-- ================= INTERNSHIP HERO ================= -->
+        <section class="internship-hero">
+            <div class="internship-hero-content">
+                <h1>DSS <span>Internship</span> Programs</h1>
+                <p>
+                    Gain hands-on experience with real-world projects, live simulations, and enterprise-grade training. Launch your career in tech with DarkSpaceSecurity.
+                </p>
+            </div>
+        </section>
+
+        <!-- ================= WHY CHOOSE DSS INTERNSHIP ================= -->
+        <section class="internship-split container">
+            <div class="internship-box">
+                <i class="fa-solid fa-laptop-code"></i>
+                <h3>Real-World Projects</h3>
+                <p>
+                    Move beyond theory. Work on live enterprise-level projects under the guidance of industry experts to build a portfolio that stands out.
+                </p>
+            </div>
+
+            <div class="internship-box">
+                <i class="fa-solid fa-award"></i>
+                <h3>Global Certification</h3>
+                <p>
+                    Earn an ISO and Government-recognized certification upon completion, validating your technical expertise to top tech employers.
+                </p>
+            </div>
+        </section>
+
+        <!-- ================= INTERNSHIP DOMAINS ================= -->
+        <section class="internship-domains container">
+            <h2>Explore Our <span>Domains</span></h2>
+
+            <div class="domains-grid">
+                <a href="internships/cybersecurity-internship.html" class="domain-card">
+                    <i class="fa-solid fa-shield-virus"></i>
+                    <h4>Cyber Security</h4>
+                    <p>Red & Blue Teaming, VAPT, Forensics.</p>
+                </a>
+
+                <a href="internships/fullstack-internship.html" class="domain-card">
+                    <i class="fa-solid fa-code"></i>
+                    <h4>Full Stack Development</h4>
+                    <p>MERN stack, APIs, Deployment.</p>
+                </a>
+
+                <a href="internships/ai-ml-internship.html" class="domain-card">
+                    <i class="fa-solid fa-brain"></i>
+                    <h4>AI & Machine Learning</h4>
+                    <p>Neural Networks, Data Models, GenAI.</p>
+                </a>
+            </div>
+        </section>
+
+        <!-- ================= DURATION TRACKS ================= -->
+        <section class="internship-tracks container">
+            <h2>Flexible <span>Durations</span></h2>
+
+            <div class="tracks-grid">
+                <div class="track-box">
+                    <div class="track-time">4 Weeks</div>
+                    <h4>Beginner Track</h4>
+                    <p>Perfect for absolute beginners to grasp the core fundamentals.</p>
+                    <div class="track-links">
+                        <a href="internships/4-weeks-internship.html" class="track-link">Learn More</a>
+                        <button onclick="addToCartUI(event, '4 Weeks Internship', 15000, 'Internship', 'int_4w')" class="track-link highlight">Add to Cart <i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                </div>
+
+                <div class="track-box">
+                    <div class="track-time">8 Weeks</div>
+                    <h4>Intermediate Track</h4>
+                    <p>Dive deeper with project-based modules and practical labs.</p>
+                    <div class="track-links">
+                        <a href="internships/8-weeks-internship.html" class="track-link">Learn More</a>
+                        <button onclick="addToCartUI(event, '8 Weeks Internship', 25000, 'Internship', 'int_8w')" class="track-link highlight">Add to Cart <i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                </div>
+
+                <div class="track-box highlight-track">
+                    <div class="track-time">12 Weeks</div>
+                    <h4>Professional Track</h4>
+                    <p>Intensive training with advanced scenarios and placement prep.</p>
+                    <div class="track-links">
+                        <a href="internships/12-weeks-internship.html" class="track-link">Learn More</a>
+                        <button onclick="addToCartUI(event, '12 Weeks Internship', 31000, 'Internship', 'int_12w')" class="track-link highlight">Add to Cart <i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                </div>
+
+                <div class="track-box">
+                    <div class="track-time">24 Weeks</div>
+                    <h4>Master Track</h4>
+                    <p>Complete mastery with enterprise architecture and client projects.</p>
+                    <div class="track-links">
+                        <a href="internships/24-weeks-internship.html" class="track-link">Learn More</a>
+                        <button onclick="addToCartUI(event, '24 Weeks Internship', 50000, 'Internship', 'int_24w')" class="track-link highlight">Add to Cart <i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= CTA ================= -->
+        <section class="internship-cta">
+            <h2>Ready to <span>Upgrade</span> Your Skills?</h2>
+            <p>Enroll now and start your journey towards becoming a tech professional.</p>
+            <button onclick="addToCartUI(event, 'General Internship Application', 15000, 'Internship', 'int_gen')" class="btn-solid">Add to Cart</button>
+        </section>
+
+    </main>
+
+    <!-- Global Footer -->
+    <script src="footer.js"></script>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/9459534453" class="whatsapp-float" target="_blank">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Essential Scripts for Global Theme -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js"></script>
+    <script src="../script.js"></script>
+    <script src="footer.js"></script>
+    <script type="module" src="offers.js"></script>
+
+</body>
+</html>

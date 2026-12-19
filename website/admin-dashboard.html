@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Command Center | Dark Space Security</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        .admin-theme { --accent: #ff0000; }
+        .text-red { color: #ff0000; }
+        .activity-item {
+            padding: 15px;
+            background: rgba(255,255,255,0.02);
+            border-left: 3px solid #ff0000;
+            margin-bottom: 10px;
+            border-radius: 4px;
+            animation: slideIn 0.3s ease-out;
+        }
+        @keyframes slideIn {
+            from { transform: translateX(-10px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        .log-time { font-size: 10px; color: #666; margin-top: 5px; }
+        .log-author { color: #00ffcc; font-weight: bold; }
+        .log-action { color: #fff; font-size: 13px; margin: 5px 0; }
+    </style>
+</head>
+<body class="admin-theme">
+    <canvas id="space-bg"></canvas>
+    
+    <!-- Inject Navbar -->
+    <script src="navbar.js"></script>
+
+    <main class="dashboard-page">
+        <div class="dashboard-container">
+            <!-- Sidebar -->
+            <aside class="dashboard-sidebar">
+                <div class="user-profile-card">
+                    <div class="profile-avatar" style="background: linear-gradient(135deg, #ff0000 0%, #660000 100%);">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <div class="profile-info">
+                        <h2 id="adminName">Admin Alpha</h2>
+                        <p id="adminEmail">admin@darkspace.com</p>
+                        <span class="badge badge-red">System Administrator</span>
+                    </div>
+                </div>
+
+                <nav class="side-nav">
+                    <a href="#" class="nav-link active" data-section="logs"><i class="fas fa-terminal"></i> Activity Logs</a>
+                    <a href="#" class="nav-link" data-section="instructors"><i class="fas fa-chalkboard-teacher"></i> Instructors</a>
+                    <a href="#" class="nav-link" data-section="users"><i class="fas fa-users"></i> User Database</a>
+                    <button id="logoutBtn" class="logout-action"><i class="fas fa-power-off"></i> Terminate Session</button>
+                </nav>
+            </aside>
+
+            <!-- Main Content -->
+            <section class="dashboard-content">
+                <header class="content-header">
+                    <div class="welcome-text">
+                        <h1><span style="color: #fff;">System</span> <span class="text-glow text-red">Overwatch</span></h1>
+                        <p>Monitoring global instructor operations. Status: <span class="status-dot" style="background: #ff0000; box-shadow: 0 0 10px #ff0000;"></span> <span class="text-red">Active</span></p>
+                    </div>
+                    <div class="system-time" id="clock">00:00:00 UTC</div>
+                </header>
+
+                <!-- Activity Logs Section -->
+                <div id="logsSection" class="dash-section active">
+                    <div class="grid-section full-width">
+                        <div class="section-head">
+                            <h3>Instructor Activity Feed</h3>
+                            <button id="clearLogs" class="btn-outline" style="font-size: 10px; border-color: #ff0000; color: #ff0000;">Archive All</button>
+                        </div>
+                        <div id="activityFeed" style="max-height: 600px; overflow-y: auto; padding-right: 10px;">
+                            <div class="empty-state">Initializing stream...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Instructors Section -->
+                <div id="instructorsSection" class="dash-section">
+                    <div class="grid-section full-width">
+                        <div class="section-head">
+                            <h3>Active Instructors</h3>
+                        </div>
+                        <div class="table-container">
+                            <table class="user-table">
+                                <thead>
+                                    <tr>
+                                        <th>Instructor</th>
+                                        <th>Last Action</th>
+                                        <th>Account Status</th>
+                                        <th>Clearance</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="instructorList">
+                                    <tr><td colspan="4" style="text-align: center;">Scanning records...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+        </div>
+    </main>
+
+    <script type="module" src="admin-dashboard.js"></script>
+</body>
+</html>

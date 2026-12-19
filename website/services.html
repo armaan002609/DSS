@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="theme-color" content="#050505">
+    <link rel="icon" type="image/png" href="../images/favicon.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Cybersecurity & IT Services | DarkSpaceSecurity</title>
+    <meta name="description" content="Explore professional cybersecurity services including VAPT, Penetration Testing, and IT Consulting. Secure your digital assets with DarkSpaceSecurity's expert solutions.">
+    
+    <!-- Social Media Metadata -->
+    <meta property="og:title" content="Cybersecurity & IT Services | DarkSpaceSecurity">
+    <meta property="og:description" content="Professional security solutions for your business. Explore VAPT, Pentesting, and more.">
+    <meta property="og:image" content="../images/logo.png">
+    <meta property="og:type" content="website">
+
+    <!-- Global Theme -->
+    <link rel="stylesheet" href="../style.css">
+    
+    <!-- Services Page CSS -->
+    <link rel="stylesheet" href="services.css">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Space Backgrounds from Global Theme -->
+    <canvas id="space-bg"></canvas>
+    <div id="vanta-bg"></div>
+
+    <!-- Dynamic Navbar -->
+    <script src="navbar.js"></script>
+
+    <main class="services-main" style="padding-top: 80px;">
+
+        <!-- ================= HERO ================= -->
+        <section class="services-hero">
+            <div class="services-hero-content">
+                <h1>DSS <span>Security Services</span></h1>
+                <p>
+                    End-to-end cybersecurity solutions designed to protect,
+                    detect, and respond to modern digital threats.
+                </p>
+            </div>
+        </section>
+
+        <!-- ================= SERVICES ================= -->
+        <section class="services-section container">
+            <h2>What <span>We Offer</span></h2>
+
+            <div class="services-page-grid">
+
+                <div class="service-card">
+                    <i class="fa-solid fa-user-secret"></i>
+                    <h3>Penetration Testing</h3>
+                    <p>
+                       Advanced ethical hacking and vulnerability assessment methodology, 
+                       designed to eliminate risks before attackers exploit them.
+                    </p>
+                    <div class="btn-group">
+                        <a href="services/penetration-testing.html" class="service-btn outline">Details</a>
+                        <button onclick="addToCartUI(event, 'Ethical Hacking Service', 45000, 'Service', 'sv_eh')" class="service-btn solid">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <h3>Web Security Testing</h3>
+                    <p>
+                        Manual and automated testing aligned with OWASP Top 10
+                        and industry best practices.
+                    </p>
+                    <div class="btn-group">
+                        <a href="services/web-security-testing.html" class="service-btn outline">Details</a>
+                        <button onclick="addToCartUI(event, 'Web Security Testing', 55000, 'Service', 'sv_wst')" class="service-btn solid">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <i class="fa-solid fa-network-wired"></i>
+                    <h3>VAPT Services</h3>
+                    <p>
+                        Identify, analyze, and eliminate vulnerabilities
+                        across your digital ecosystem.
+                    </p>
+                    <div class="btn-group">
+                        <a href="services/vapt-services.html" class="service-btn outline">Details</a>
+                        <button onclick="addToCartUI(event, 'Network Security', 50000, 'Service', 'sv_ns')" class="service-btn solid">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <i class="fa-solid fa-brain"></i>
+                    <h3>AI-Powered Security</h3>
+                    <p>
+                        Intelligent threat detection and automated
+                        response using AI-driven tools.
+                    </p>
+                    <div class="btn-group">
+                        <a href="services/ai-services.html" class="service-btn outline">Details</a>
+                        <button onclick="addToCartUI(event, 'AI-Powered Security', 150000, 'Service', 'sv_ai')" class="service-btn solid">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <i class="fa-solid fa-code"></i>
+                    <h3>Web Development</h3>
+                    <p>
+                        Build fast, secure, and responsive websites
+                        and web apps tailored to your business.
+                    </p>
+                    <div class="btn-group">
+                        <a href="services/web-development.html" class="service-btn outline">Details</a>
+                        <button onclick="addToCartUI(event, 'Secure Development', 195000, 'Service', 'sv_sd')" class="service-btn solid">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    <h3>Training & Internships</h3>
+                    <p>
+                        Hands-on cybersecurity training, internships,
+                        and career-focused programs.
+                    </p>
+                    <div class="btn-group">
+                        <a href="internship.html" class="service-btn outline">Details</a>
+                        <button onclick="addToCartUI(event, 'Training & Internships', 15000, 'Service', 'sv_ti')" class="service-btn solid">Add to Cart</button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Global Footer -->
+    <script src="footer.js"></script>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/9459534453" class="whatsapp-float" target="_blank">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Essential Scripts for Global Theme -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js"></script>
+    <script src="../script.js"></script>
+
+</body>
+</html>

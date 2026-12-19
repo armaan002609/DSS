@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="theme-color" content="#050505">
+    <link rel="icon" type="image/png" href="../../images/favicon.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Hacking Roadmap | DarkSpaceSecurity</title>
+
+    <!-- Global Styles -->
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="roadmap-page.css">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<!-- Starfield Background -->
+<canvas id="space-bg"></canvas>
+<div id="vanta-bg"></div>
+
+<!-- Global Navigation -->
+<script src="../navbar.js"></script>
+
+<main class="page-content">
+    <section id="roadmap">
+        <h1 class="roadmap-title">Web Hacking <span class="text-glow">Roadmap</span></h1>
+
+        <div class="roadmap-container">
+            <div class="line"></div>
+
+            <!-- STEP 1: Intro -->
+            <div class="roadmap-step left">
+                <div class="step-box">
+                    <h2>HTTP & Web Fundamentals</h2>
+                    <p>Understanding headers, methods, cookies, sessions, and how the modern web stack communicates.</p>
+                </div>
+                <div class="dot"></div>
+            </div>
+
+            <!-- STEP 2: Recon -->
+            <div class="roadmap-step right">
+                <div class="step-box">
+                    <h2>Web Recon & Fingerprinting</h2>
+                    <p>Subdomain enumeration, tech stack identification, and crawling for hidden files and directories.</p>
+                </div>
+                <div class="dot"></div>
+            </div>
+
+            <!-- STEP 3: Client-Side -->
+            <div class="roadmap-step left">
+                <div class="step-box">
+                    <h2>Client-Side Attacks</h2>
+                    <p>Mastering Cross-Site Scripting (XSS), CSRF, and Open Redirects to exploit browser-side vulnerabilities.</p>
+                </div>
+                <div class="dot"></div>
+            </div>
+
+            <!-- CHECKPOINT 1 -->
+            <div class="checkpoint">
+                <div class="checkpoint-content">Checkpoint — Client-Side Specialist</div>
+            </div>
+
+            <!-- STEP 4: Server-Side -->
+            <div class="roadmap-step right">
+                <div class="step-box">
+                    <h2>Server-Side Vulnerabilities</h2>
+                    <p>SQL Injection, Command Injection, SSRF, and Local File Inclusion (LFI) exploitation techniques.</p>
+                </div>
+                <div class="dot"></div>
+            </div>
+
+            <!-- STEP 5: Auth & Logic -->
+            <div class="roadmap-step left">
+                <div class="step-box">
+                    <h2>Auth & Business Logic</h2>
+                    <p>Broken authentication, session hijacking, JWT attacks, and uncovering flaws in project business logic.</p>
+                </div>
+                <div class="dot"></div>
+            </div>
+
+            <!-- STEP 6: API Hacking -->
+            <div class="roadmap-step right">
+                <div class="step-box">
+                    <h2>Modern API Security</h2>
+                    <p>Testing RESTful APIs, GraphQL, and microservices for IDOR and improper authorization issues.</p>
+                </div>
+                <div class="dot"></div>
+            </div>
+
+            <!-- CHECKPOINT 2 -->
+            <div class="checkpoint">
+                <div class="checkpoint-content">Checkpoint — Advanced Web Pentester</div>
+            </div>
+
+            <!-- ADVANCED -->
+            <h2 class="section-heading"><span>Professional Mastery</span></h2>
+
+            <!-- STEP 7: Exploitation Chains -->
+            <div class="roadmap-step left">
+                <div class="step-box">
+                    <h2>Exploitation Chaining</h2>
+                    <p>Combining multiple low-impact bugs into high-impact security vulnerabilities for professional reporting.</p>
+                </div>
+                <div class="dot"></div>
+            </div>
+
+            <!-- STEP 8: Bug Bounty -->
+            <div class="roadmap-step right">
+                <div class="step-box">
+                    <h2>Bug Bounty Methodology</h2>
+                    <p>Developing a structured hunting mindset, automation, and reporting for public disclosure programs.</p>
+                </div>
+                <div class="dot"></div>
+            </div>
+
+            <!-- FINAL CHECKPOINT -->
+            <div class="checkpoint">
+                <div class="checkpoint-content">Ultimate Goal — Web Security Lead</div>
+            </div>
+
+            <div style="text-align: center; margin-top: 50px; margin-bottom: 100px;">
+                <button class="btn-solid buy-now-trigger" style="padding: 20px 50px; font-size: 1.2rem;">Begin Your Journey</button>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- Floating WhatsApp -->
+<a href="https://wa.me/9459534453" class="whatsapp-float" target="_blank">
+    <i class="fa-brands fa-whatsapp"></i>
+</a>
+
+<!-- Essential Scripts -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js"></script>
+<script src="../../script.js"></script>
+
+<!-- Roadmap Reveal Script -->
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const steps = document.querySelectorAll('.roadmap-step');
+        const revealOnScroll = () => {
+            steps.forEach(step => {
+                const stepTop = step.getBoundingClientRect().top;
+                if (stepTop < window.innerHeight * 0.85) {
+                    step.classList.add('visible');
+                }
+            });
+        };
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll();
+    });
+</script>
+
+<script src="../footer.js"></script>
+</body>
+</html>
+

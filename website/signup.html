@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en" class="hide-navbar">
+<head>
+    <meta name="theme-color" content="#050505">
+    <link rel="icon" type="image/png" href="../images/favicon.png">
+    <link rel="apple-touch-icon" href="../images/logo.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up | Dark Space Security</title>
+    
+    <!-- SEO & Social Media Metadata -->
+    <meta name="description" content="Join DarkSpaceSecurity today. Create an account to start learning Cyber Security, AI, and Web Development.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Sign Up | Dark Space Security">
+    <meta property="og:image" content="../images/logo.png">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="auth.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <canvas id="space-bg"></canvas>
+    <div id="vanta-bg"></div>
+    <script src="navbar.js"></script>
+
+    <main class="auth-page">
+        <div class="back-to-home">
+            <a href="../index.html"><i class="fas fa-arrow-left"></i> Back to Home</a>
+        </div>
+        <div class="auth-container">
+            <div class="auth-header">
+                <h1>Join the Core</h1>
+                <p>Start your journey with premium cybersecurity solutions</p>
+            </div>
+
+            <form class="auth-form" id="signupForm">
+                <div class="form-group">
+                    <label for="fullname">Full Name</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="fullname" placeholder="John Doe" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="email" placeholder="name@company.com" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-phone"></i>
+                        <input type="tel" id="phone" placeholder="+1 234 567 8900" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="password" placeholder="Min. 8 characters" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="terms-label">
+                        <input type="checkbox" required> 
+                        <span>I agree to the <a href="resources/terms-condition.html">Terms of Service</a> and <a href="resources/privacy-policy.html">Privacy Policy</a></span>
+                    </label>
+                </div>
+
+                <button type="submit" class="auth-btn btn-primary">Create Account</button>
+
+                <div class="auth-divider">
+                    <span>or sign up with</span>
+                </div>
+
+                <div class="social-auth">
+                    <button type="button" class="social-btn" id="googleSignup">
+                        <i class="fab fa-google"></i> Google
+                    </button>
+                    <button type="button" class="social-btn" id="githubSignup">
+                        <i class="fab fa-github"></i> GitHub
+                    </button>
+                </div>
+            </form>
+
+            <div class="auth-footer">
+                Already have an account? <a href="login.html" id="login-link">Sign in</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Scripts for background effects -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js"></script>
+    <script src="../script.js"></script>
+    <script type="module">
+        import { handleSignup, loginWithGoogle, loginWithGithub } from './auth.js';
+
+        const signupForm = document.getElementById('signupForm');
+        if (signupForm) {
+            signupForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('fullname').value;
+                const email = document.getElementById('email').value;
+                const password = document.getElementById('password').value;
+                const phone = document.getElementById('phone').value;
+                handleSignup(email, password, name, phone);
+            });
+        }
+
+        // Direct Social Logins
+        document.getElementById('googleSignup').onclick = loginWithGoogle;
+        document.getElementById('githubSignup').onclick = loginWithGithub;
+
+        // Preserve redirect parameter for login link
+        const urlParams = new URLSearchParams(window.location.search);
+        const redirect = urlParams.get('redirect');
+        if (redirect) {
+            const loginLink = document.getElementById('login-link');
+            if (loginLink) {
+                loginLink.href = `login.html?redirect=${encodeURIComponent(redirect)}`;
+            }
+        }
+    </script>
+<script src="footer.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="theme-color" content="#050505">
+    <link rel="icon" type="image/png" href="../../images/favicon.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Hacking | DarkSpaceSecurity</title>
+
+    <!-- Global Styles -->
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="../internships/internship.css">
+    <link rel="stylesheet" href="web-hacking.css">
+    <link rel="stylesheet" href="roadmap-section.css">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<!-- Starfield Background -->
+<canvas id="space-bg"></canvas>
+<div id="vanta-bg"></div>
+
+<!-- Global Navigation -->
+<script src="../navbar.js"></script>
+
+<!-- ================= HERO SECTION ================= -->
+<main class="page-content">
+    <section class="hero-container">
+        <div class="hero">
+            <div class="hero-left">
+                <h1>Web <span class="text-glow">Hacking</span></h1>
+                <p>
+                    Learn practical web application security: OWASP Top 10, API testing, business-logic attacks, 
+                    exploit development, reporting and responsible disclosure — with hands-on labs and real targets.
+                </p>
+                                                                                                                                                <div class="hero-buttons">
+                    <button class="btn-solid buy-now-trigger">Enroll Now</button>
+                    <a href="#" class="btn-outline">Download Brochure</a>
+                </div>
+
+                <!-- Standard Buy Dropdown -->
+                <div class="buy-dropdown" id="buyDropdown">
+                    <div class="buy-option" data-duration="4" data-price="15000">
+                        <span>4 Weeks</span> <span>₹15,000 <i class="fas fa-chevron-right"></i></span>
+                    </div>
+                    <div class="buy-option" data-duration="8" data-price="25000">
+                        <span>8 Weeks</span> <span>₹25,000 <i class="fas fa-chevron-right"></i></span>
+                    </div>
+                    <div class="buy-option" data-duration="12" data-price="31000">
+                        <span>12 Weeks</span> <span>₹31,000 <i class="fas fa-chevron-right"></i></span>
+                    </div>
+                    <div class="buy-option" data-duration="24" data-price="50000">
+                        <span>24 Weeks</span> <span>₹50,000 <i class="fas fa-chevron-right"></i></span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-right">
+                <img decoding="async" loading="lazy" src="../../images/cyber-security.png" alt="Web Hacking Illustration">
+            </div>
+        </div>
+    </section>
+
+    <!-- INTRODUCTION SECTION -->
+    <section class="fs-intro pt-section">
+        <h2 class="section-title text-center">What you'll <span class="text-glow">Learn</span></h2>
+        <p class="section-subtitle text-center">
+            A practical, lab-focused curriculum to build real-world web hacking skills — from reconnaissance to responsible disclosure.
+        </p>
+
+        <div class="fs-features">
+            <div class="fs-card">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <h3>Hands-on Labs</h3>
+                <p>Guided labs with vulnerable targets (DVWA, Juice Shop, custom labs) and capture-the-flag exercises.</p>
+            </div>
+            <div class="fs-card">
+                <i class="fa-solid fa-shield"></i>
+                <h3>OWASP Top 10 Deep Dive</h3>
+                <p>In-depth practical exploitation and mitigation for each OWASP Top 10 category.</p>
+            </div>
+            <div class="fs-card">
+                <i class="fa-solid fa-code"></i>
+                <h3>API & Auth Testing</h3>
+                <p>REST/API fuzzing, JWT/OAuth issues, token abuse and session hijacking exercises.</p>
+            </div>
+            <div class="fs-card">
+                <i class="fa-solid fa-file-lines"></i>
+                <h3>Reporting & Disclosure</h3>
+                <p>Professional vulnerability reporting, PoC crafting and safe disclosure practices.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section class="fs-services pt-section">
+        <h2 class="section-title text-center">Course <span class="text-glow">Curriculum</span></h2>
+        <p class="section-subtitle text-center">Modular learning path — each module includes theory, demo, and practical lab work.</p>
+
+        <div class="fs-services-grid">
+            <div class="fs-service-box">
+                <i class="fa-solid fa-clipboard-list icon-red"></i>
+                <h3>Module 01: Recon & Footprinting</h3>
+                <p>Subdomain discovery, crawling, fingerprinting, asset inventory, passive & active recon.</p>
+            </div>
+            <div class="fs-service-box">
+                <i class="fa-solid fa-bug icon-red"></i>
+                <h3>Module 02: OWASP Top 10</h3>
+                <p>XSS, SQLi, CSRF, RCE, IDOR — hands-on exploitation & mitigation strategies.</p>
+            </div>
+            <div class="fs-service-box">
+                <i class="fa-solid fa-cloud-arrow-down icon-red"></i>
+                <h3>Module 03: API & Auth Testing</h3>
+                <p>API fuzzing, broken object-level auth, JWT attacks, rate-limit bypass.</p>
+            </div>
+            <div class="fs-service-box">
+                <i class="fa-solid fa-code-branch icon-red"></i>
+                <h3>Module 04: Advanced Attacks</h3>
+                <p>Business-logic abuse, SSRF, deserialization, file upload chains, auth bypass.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- TECHNOLOGIES marquee -->
+    <section class="pt-section text-center pt-tools-section">
+        <h2 class="section-title">Tools <span class="text-glow">You'll Use</span></h2>
+        <p class="section-subtitle">Practical experience with standard security tools and custom lab scripts.</p>
+        
+        <div class="tools-marquee">
+            <div class="tools-track">
+                <div class="tool-item" onclick="openToolModal('burp')"><i class="fa-solid fa-bug"></i><span>Burp Suite</span></div>
+                <div class="tool-item" onclick="openToolModal('kali')"><i class="fa-solid fa-linux"></i><span>Kali Linux</span></div>
+                <div class="tool-item" onclick="openToolModal('metasploit')"><i class="fa-solid fa-fire"></i><span>Metasploit</span></div>
+                <div class="tool-item" onclick="openToolModal('wireshark')"><i class="fa-solid fa-network-wired"></i><span>Wireshark</span></div>
+                <div class="tool-item" onclick="openToolModal('splunk')"><i class="fa-solid fa-search"></i><span>Splunk</span></div>
+                <div class="tool-item" onclick="openToolModal('nessus')"><i class="fa-solid fa-shield-virus"></i><span>Nessus</span></div>
+                <!-- duplicates -->
+                <div class="tool-item" onclick="openToolModal('burp')"><i class="fa-solid fa-bug"></i><span>Burp Suite</span></div>
+                <div class="tool-item" onclick="openToolModal('kali')"><i class="fa-solid fa-linux"></i><span>Kali Linux</span></div>
+                <div class="tool-item" onclick="openToolModal('metasploit')"><i class="fa-solid fa-fire"></i><span>Metasploit</span></div>
+                <div class="tool-item" onclick="openToolModal('wireshark')"><i class="fa-solid fa-network-wired"></i><span>Wireshark</span></div>
+                <div class="tool-item" onclick="openToolModal('splunk')"><i class="fa-solid fa-search"></i><span>Splunk</span></div>
+                <div class="tool-item" onclick="openToolModal('nessus')"><i class="fa-solid fa-shield-virus"></i><span>Nessus</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROCESS SECTION -->
+    <section class="fs-process pt-section">
+        <h2 class="section-title text-center">Course <span class="text-glow">Details</span></h2>
+        <div class="fs-process-steps">
+            <div class="step-box">
+                <span class="step-number">01</span>
+                <h3>Duration: 8 Weeks</h3>
+                <p>2 sessions/week + weekly labs and assessments.</p>
+            </div>
+            <div class="step-box">
+                <span class="step-number">02</span>
+                <h3>Pre-reqs: Basic Web</h3>
+                <p>Familiarity with HTTP, HTML, JavaScript and basic Linux recommended.</p>
+            </div>
+            <div class="step-box">
+                <span class="step-number">03</span>
+                <h3>Capstone: Real Target Lab</h3>
+                <p>Final project: full assessment + professional report and PoC.</p>
+            </div>
+            <div class="step-box">
+                <span class="step-number">04</span>
+                <h3>Certification</h3>
+                <p>Completion certificate and sample report to showcase on portfolio.</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ================= ROADMAP PREVIEW SECTION ================= -->
+    <section class="roadmap-preview-section pt-section">
+        <div class="roadmap-preview-container">
+            <h2 class="section-title text-center">Learning <span class="text-glow">Roadmap</span></h2>
+            <p class="section-subtitle text-center">Your practical path to mastering Web Application Hacking.</p>
+            
+            <div class="roadmap-timeline-line"></div>
+            
+            <div class="roadmap-preview-items">
+                <div class="roadmap-preview-item">
+                    <div class="roadmap-central-dot"></div>
+                    <div class="roadmap-content-box">
+                        <h3>Recon & Analysis</h3>
+                        <p>Master Passive/Active reconnaissance, subdomain discovery, and asset inventory techniques.</p>
+                    </div>
+                </div>
+                
+                <div class="roadmap-preview-item">
+                    <div class="roadmap-central-dot"></div>
+                    <div class="roadmap-content-box">
+                        <h3>Vulnerability Research</h3>
+                        <p>Deep dive into OWASP Top 10: SQLi, XSS, CSRF, and advanced Business Logic exploitation.</p>
+                    </div>
+                </div>
+                
+                <div class="roadmap-preview-item">
+                    <div class="roadmap-central-dot"></div>
+                    <div class="roadmap-content-box">
+                        <h3>Advanced Exploitation</h3>
+                        <p>API security, auth bypass, cloud-web attacks, and professional vulnerability reporting.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="roadmap-cta">
+                <a href="web-hacking-map.html" target="_blank" class="btn-outline">View Detailed Roadmap</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section class="fs-faq pt-section">
+        <h2 class="section-title text-center">Web Hacking <span class="text-glow">FAQ</span></h2>
+        <div class="faq-accordion">
+            <div class="faq-item">
+                <div class="faq-header">
+                    <span>1. Do I need programming skills?</span>
+                    <i class="fas fa-plus"></i>
+                </div>
+                <div class="faq-content">
+                    <p>Basic scripting (Python/JS) helps, but labs guide you step-by-step through the process.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-header">
+                    <span>2. Will I get lab access?</span>
+                    <i class="fas fa-plus"></i>
+                </div>
+                <div class="faq-content">
+                    <p>Yes — hosted lab environment and downloadable VMs for practice are included in the course.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-header">
+                    <span>3. Is ethical/legal guidance provided?</span>
+                    <i class="fas fa-plus"></i>
+                </div>
+                <div class="faq-content">
+                    <p>Absolutely — we cover responsible disclosure, scope, and legal best practices extensively.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-header">
+                    <span>4. Can this help with bug bounty?</span>
+                    <i class="fas fa-plus"></i>
+                </div>
+                <div class="faq-content">
+                    <p>Yes — the course includes bug-bounty tips and how to craft high-quality reports for platforms like HackerOne.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tool Modal -->
+    <div id="toolModal" class="tool-modal">
+        <div class="tool-modal-content">
+            <span class="tool-close" onclick="closeToolModal()">&times;</span>
+            <div class="tool-modal-header">
+              <i id="modalIcon" class="fas fa-cog"></i>
+              <h2 id="modalTitle">Tool Name</h2>
+            </div>
+            <p id="modalDesc">Details about the tool will go here.</p>
+        </div>
+    </div>
+</main>
+
+<!-- Floating WhatsApp -->
+<a href="https://wa.me/9459534453" class="whatsapp-float" target="_blank">
+    <i class="fa-brands fa-whatsapp"></i>
+</a>
+
+<!-- Essential Scripts -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js"></script>
+<script src="../../script.js"></script>
+<script src="../internships/internship.js"></script>
+
+<script>
+    // Initialize standard buy flow
+    initBuyDropdown('web-hacking');
+</script>
+
+<script src="../footer.js"></script>
+</body>
+</html>
+

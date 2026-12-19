@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="theme-color" content="#050505">
+    <link rel="icon" type="image/png" href="../../images/favicon.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UI/UX Design Roadmap | DarkSpaceSecurity</title>
+
+    <!-- Global Styles -->
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="roadmap-page.css">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<!-- Starfield Background -->
+<canvas id="space-bg"></canvas>
+<div id="vanta-bg"></div>
+
+<!-- Global Navigation -->
+<script src="../navbar.js"></script>
+
+<main class="page-content">
+    <section id="roadmap">
+        <h1 class="roadmap-title">UI/UX Design <span class="text-glow">Roadmap</span></h1>
+
+        <div class="roadmap-container">
+            <div class="line"></div>
+
+            <!-- STEP 1: Introduction -->
+            <div class="roadmap-step left">
+                <div class="step-box">
+                    <h2>Design Fundamentals</h2>
+                    <p>Understanding Typography, Color Theory, Layout systems, and Balance.</p>
+                </div>
+                <div class="dot"></div>
+            </div>
+
+            <!-- STEP 2: UX Research -->
+            <div class="roadmap-step right">
+                <div class="step-box">
+                    <h2>UX Research</h2>
+                    <p>User Interviews, Persona Building, Empathy Maps, and Problem Statements.</p>
+                </div>
+                <div class="dot"></div>
+            </div>
+
+            <!-- STEP 3: User Journey -->
+            <div class="roadmap-step left">
+                <div class="step-box">
+                    <h2>Information Architecture</h2>
+                    <p>Sitemaps, User Flows, and Card Sorting to organize product structure.</p>
+                </div>
+                <div class="dot"></div>
+            </div>
+
+            <!-- CHECKPOINT 1 -->
+            <div class="checkpoint">
+                <div class="checkpoint-content">Checkpoint — Strategy Completed</div>
+            </div>
+
+            <!-- STEP 4: Wireframing -->
+            <div class="roadmap-step right">
+                <div class="step-box">
+                    <h2>Wireframing</h2>
+                    <p>Low-fidelity sketching and digital wireframing in Figma or XD.</p>
+                </div>
+                <div class="dot"></div>
+            </div>
+
+            <!-- STEP 5: Visual Design -->
+            <div class="roadmap-step left">
+                <div class="step-box">
+                    <h2>Visual (UI) Design</h2>
+                    <p>High-fidelity mockups, Moodboards, and Pixel-perfect interface design.</p>
+                </div>
+                <div class="dot"></div>
+            </div>
+
+            <!-- STEP 6: Prototyping -->
+            <div class="roadmap-step right">
+                <div class="step-box">
+                    <h2>Interactive Prototyping</h2>
+                    <p>Smart Animate, Micro-interactions, and high-level interaction design.</p>
+                </div>
+                <div class="dot"></div>
+            </div>
+
+            <!-- CHECKPOINT 2 -->
+            <div class="checkpoint">
+                <div class="checkpoint-content">Checkpoint — Execution Completed</div>
+            </div>
+
+            <!-- ADVANCED SECTION -->
+            <h2 class="section-heading"><span>Professional Track</span></h2>
+
+            <!-- STEP 7: Design Systems -->
+            <div class="roadmap-step left">
+                <div class="step-box">
+                    <h2>Design Systems</h2>
+                    <p>Building reusable components, Atomic Design, and Documentation.</p>
+                </div>
+                <div class="dot"></div>
+            </div>
+
+            <!-- STEP 8: Accessibility -->
+            <div class="roadmap-step right">
+                <div class="step-box">
+                    <h2>Accessibility (WCAG)</h2>
+                    <p>Ensuring designs are inclusive and meet international web standards.</p>
+                </div>
+                <div class="dot"></div>
+            </div>
+
+            <!-- STEP 9: Usability Testing -->
+            <div class="roadmap-step left">
+                <div class="step-box">
+                    <h2>Usability Testing</h2>
+                    <p>User feedback loops, A/B testing, and Design Iteration cycles.</p>
+                </div>
+                <div class="dot"></div>
+            </div>
+
+            <!-- STEP 10: Portfolio -->
+            <div class="roadmap-step right">
+                <div class="step-box">
+                    <h2>Portfolio & Branding</h2>
+                    <p>Publishing Case Studies on Behance, Dribbble, and personal portfolios.</p>
+                </div>
+                <div class="dot"></div>
+            </div>
+
+            <!-- FINAL CHECKPOINT -->
+            <div class="checkpoint">
+                <div class="checkpoint-content">Ultimate Goal — Lead Product Designer</div>
+            </div>
+
+            <div style="text-align: center; margin-top: 50px;">
+                <button class="btn-solid" style="padding: 20px 50px;">Apply for Design Career</button>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- Essential Scripts -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js"></script>
+<script src="../../script.js"></script>
+
+<!-- Roadmap Reveal Script -->
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const steps = document.querySelectorAll('.roadmap-step');
+        const revealOnScroll = () => {
+            steps.forEach(step => {
+                const stepTop = step.getBoundingClientRect().top;
+                if (stepTop < window.innerHeight * 0.85) {
+                    step.classList.add('visible');
+                }
+            });
+        };
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll();
+    });
+</script>
+
+<script src="../footer.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,169 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Helper function to check if the current user is an authorized admin
+    function isAdmin() {
+      return request.auth != null && 
+             exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+             (get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('role', '').lower() == 'admin' ||
+              get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('role', '').lower() == 'system administrator');
+    }
+
+    // Helper function to check if the current user is an instructor
+    function isInstructor() {
+      return request.auth != null && 
+             exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+             (get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('role', '').lower() == 'instructor' ||
+              get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('role', '').lower() == 'certified instructor' ||
+              get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('role', '').lower() == 'senior instructor');
+    }
+
+    // User Profiles: Secure operative data management
+    match /users/{userId} {
+      allow read: if request.auth != null && (
+        request.auth.uid == userId || 
+        isAdmin() || 
+        (isInstructor() && (resource.data.get('instructorId', 'none') == request.auth.uid || userId == request.auth.uid)) ||
+        (get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('instructorId', 'none') == userId)
+      );
+      allow create: if request.auth != null && request.auth.uid == userId;
+      
+      allow update: if request.auth != null && (
+        isAdmin() || 
+        // 1. Regular Profile Updates (Name, Phone, Bio)
+        (request.auth.uid == userId && 
+         !request.resource.data.diff(resource.data).affectedKeys().hasAny(['role', 'authMethod', 'lastAuthMethod', 'offerRevoked', 'offerDiscount', 'offerDiscountAmount', 'enrolledCourses', 'paidAmount', 'completedCourses', 'certificates', 'expPoints', 'pendingPayment']) &&
+         (resource.data.offerRevoked != true)) ||
+        // 2. Controlled Offer Claiming
+        (request.auth.uid == userId && 
+         request.resource.data.diff(resource.data).affectedKeys().hasOnly(['offerClaimedAt', 'enrolledThroughOffer', 'offerId', 'offerDiscount', 'offerDiscountAmount', 'offerRevoked', 'claimedOffers', 'pendingPayment']) &&
+         (request.resource.data.offerRevoked == false || !request.resource.data.diff(resource.data).affectedKeys().hasAny(['offerRevoked']))) ||
+        // 3. Login Maintenance (Self-healing roles and session tracking)
+        (request.auth.uid == userId && 
+         request.resource.data.diff(resource.data).affectedKeys().hasAny(['lastAuthMethod', 'role', 'phone']) &&
+         request.resource.data.diff(resource.data).affectedKeys().hasOnly(['lastAuthMethod', 'role', 'phone']) &&
+         (request.resource.data.role == resource.data.get('role', 'Operative') || request.resource.data.role == "Operative")) ||
+        // 4. Post-Payment Fulfillment (UNLOCKS COURSES UPON SUCCESSFUL PAYMENT)
+        (request.auth.uid == userId && 
+         request.resource.data.diff(resource.data).affectedKeys().hasAny(['enrolledCourses', 'paidAmount', 'lastPaymentId', 'paymentStatus', 'pendingPayment']) &&
+         request.resource.data.diff(resource.data).affectedKeys().hasOnly(['enrolledCourses', 'paidAmount', 'lastPaymentId', 'paymentStatus', 'pendingPayment', 'offerUsed', 'updatedAt']) &&
+         request.resource.data.lastPaymentId != null) ||
+        // 5. Instructor Progress Management (Allow instructors to track module progress)
+        (isInstructor() && 
+         request.resource.data.diff(resource.data).affectedKeys().hasOnly(['enrolledCourses']))
+      );
+      
+      allow delete: if isAdmin(); 
+    }
+    
+    // Payments: Secure ledger for financial tracking
+    match /payments/{paymentId} {
+      allow create: if request.auth != null && request.resource.data.user_id == request.auth.uid;
+      allow read: if request.auth != null && (resource.data.user_id == request.auth.uid || isAdmin());
+      allow update, delete: if false; 
+    }
+
+    // Assignments & Materials: Isolated by Instructor
+    match /course_materials/{docId} {
+      allow read: if request.auth != null && (
+        isAdmin() || 
+        isInstructor() || 
+        (get(/databases/$(database)/documents/users/$(request.auth.uid)).data.instructorId == resource.data.instructorId)
+      );
+      allow create, update, delete: if isAdmin() || isInstructor();
+    }
+
+    // Live Sessions: Isolated by Instructor
+    match /live_sessions/{docId} {
+      allow read: if request.auth != null && (
+        isAdmin() || 
+        isInstructor() || 
+        (get(/databases/$(database)/documents/users/$(request.auth.uid)).data.instructorId == resource.data.instructorId)
+      );
+      allow create, update, delete: if isAdmin() || isInstructor();
+    }
+    
+    // Contact Queries: Public intake with Admin oversight
+    match /contact_queries/{queryId} {
+      allow create: if true;
+      allow read, write: if isAdmin();
+    }
+    
+    // Blogs & Intelligence Reports: Public read; Admin write
+    match /blogs/{blogId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // System Settings: Global configuration and active offers
+    match /system_settings/{settingId} {
+      allow read: if true; 
+      allow update: if isAdmin() || (
+        request.auth != null && 
+        settingId == 'current_offer' && 
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['enrolledCount'])
+      );
+      allow create, delete: if isAdmin();
+    }
+
+    // Campaign History: Secure audit trail for Admin review
+    match /offer_history/{historyId} {
+      allow read: if isAdmin();
+      allow write: if isAdmin();
+    }
+
+    // Course Materials & Syllabus: Instructor/Admin management
+    match /course_materials/{materialId} {
+      allow read: if request.auth != null;
+      allow write: if isAdmin() || isInstructor();
+    }
+
+    // Activity Log: Instructors can write; Admins can read/write
+    match /activity_log/{logId} {
+      allow read: if isAdmin();
+      allow create: if isInstructor() || isAdmin();
+      allow update, delete: if isAdmin();
+    }
+
+    // Live Sessions: Publicly readable; Instructor/Admin managed
+    match /live_sessions/{sessionId} {
+      allow read: if true;
+      allow write: if isAdmin() || isInstructor();
+    }
+
+    // Student Tasks: Secure communication between instructor and student
+    match /student_tasks/{taskId} {
+      allow read: if request.auth != null && (request.auth.uid == resource.data.studentId || isAdmin() || isInstructor());
+      allow write: if isAdmin() || isInstructor();
+    }
+
+    // Course Templates: Admin/Instructor can manage modules
+    match /course_templates/{templateId} {
+      allow read: if true;
+      allow write: if isAdmin() || isInstructor();
+    }
+
+    // Attendance Records
+    match /attendance/{docId} {
+      allow read: if request.auth != null && (
+        isAdmin() || 
+        isInstructor() || 
+        (resource.data.studentId == request.auth.uid)
+      );
+      allow create: if request.auth != null && isInstructor();
+      allow update, delete: if isAdmin();
+    }
+
+    // Announcements: Public read; Managed by Instructors/Admins
+    match /announcements/{annId} {
+      allow read: if true;
+      allow write: if isAdmin() || isInstructor();
+    }
+
+    // Global Default: Strict "Deny All" for unknown paths
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

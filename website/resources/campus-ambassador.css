@@ -1,0 +1,103 @@
+/* campus-ambassador.css - Custom styles for the Campus Ambassador Page */
+
+/* Hero Dashboard Adjustments */
+.pt-hero {
+    min-height: 90vh;
+    padding-bottom: 50px;
+}
+
+/* Dashboard UI Layout */
+.dashboard-ui {
+    width: 500px;
+    height: 400px;
+}
+
+/* Floating Animation Cards */
+.dash-card {
+    background: rgba(15, 15, 15, 0.85);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 0, 0, 0.2);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    transition: all 0.3s ease;
+}
+
+.float-1 { animation: float-1 6s ease-in-out infinite; }
+.float-2 { animation: float-2 5s ease-in-out infinite; }
+.float-3 { animation: float-3 7s ease-in-out infinite; }
+
+@keyframes float-1 {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(2deg); }
+}
+
+@keyframes float-2 {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-15px) rotate(-3deg); }
+}
+
+@keyframes float-3 {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-25px) rotate(1deg); }
+}
+
+/* Section Grid */
+.grid-4-col {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-top: 50px;
+}
+
+/* List Styling */
+.ca-list {
+    list-style: none;
+    padding: 0;
+    max-width: 800px;
+    margin: 40px auto;
+}
+
+.ca-list li {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 20px 30px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+}
+
+.ca-list li:hover {
+    background: rgba(255, 0, 0, 0.05);
+    border-color: rgba(255, 0, 0, 0.2);
+    transform: translateX(10px);
+}
+
+/* CTA Styles */
+.ca-cta {
+    background: linear-gradient(135deg, rgba(255, 0, 0, 0.1), rgba(0, 0, 0, 0));
+    padding: 100px 5%;
+    border-radius: 30px;
+    border: 1px solid rgba(255, 0, 0, 0.1);
+    margin: 80px 0;
+}
+
+/* Responsive */
+@media (max-width: 968px) {
+    .dashboard-ui {
+        width: 100%;
+        height: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+    .dash-card {
+        position: static !important;
+        width: 100% !important;
+        max-width: none !important;
+    }
+}

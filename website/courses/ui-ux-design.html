@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="theme-color" content="#050505">
+    <link rel="icon" type="image/png" href="../../images/favicon.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UI/UX Design | DarkSpaceSecurity</title>
+
+    <!-- Global Styles -->
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="../internships/internship.css">
+    <link rel="stylesheet" href="ui-ux-design.css">
+    <link rel="stylesheet" href="roadmap-section.css">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<!-- Starfield Background -->
+<canvas id="space-bg"></canvas>
+<div id="vanta-bg"></div>
+
+<!-- Global Navigation -->
+<script src="../navbar.js"></script>
+
+<!-- ================= HERO SECTION ================= -->
+<main class="page-content">
+    <section class="hero-container">
+        <div class="hero">
+            <div class="hero-left">
+                <h1>UI/UX <span class="text-glow">Design</span></h1>
+                <p>
+                    Create stunning, user-friendly, and conversion-optimized digital experiences 
+                    with DSS UI/UX services — blending creativity, usability, and modern design systems.
+                </p>
+                                                                                                                                                <div class="hero-buttons">
+                    <button class="btn-solid buy-now-trigger">Enroll Now</button>
+                    <a href="#" class="btn-outline">Download Brochure</a>
+                </div>
+
+                <!-- Standard Buy Dropdown -->
+                <div class="buy-dropdown" id="buyDropdown">
+                    <div class="buy-option" data-duration="4" data-price="15000">
+                        <span>4 Weeks</span> <span>₹15,000 <i class="fas fa-chevron-right"></i></span>
+                    </div>
+                    <div class="buy-option" data-duration="8" data-price="25000">
+                        <span>8 Weeks</span> <span>₹25,000 <i class="fas fa-chevron-right"></i></span>
+                    </div>
+                    <div class="buy-option" data-duration="12" data-price="31000">
+                        <span>12 Weeks</span> <span>₹31,000 <i class="fas fa-chevron-right"></i></span>
+                    </div>
+                    <div class="buy-option" data-duration="24" data-price="50000">
+                        <span>24 Weeks</span> <span>₹50,000 <i class="fas fa-chevron-right"></i></span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-right">
+                <img decoding="async" loading="lazy" src="../../images/uiux.jpg" alt="UI/UX Illustration">
+            </div>
+        </div>
+    </section>
+
+    <!-- INTRODUCTION SECTION -->
+    <section class="fs-intro pt-section">
+        <h2 class="section-title text-center">Why Choose <span class="text-glow">UI/UX Design</span>?</h2>
+        <p class="section-subtitle text-center">
+            We design visually appealing, user-friendly, and research-driven experiences that enhance brand identity and improve conversions.
+        </p>
+
+        <div class="fs-features">
+            <div class="fs-card">
+                <i class="fa-solid fa-palette"></i>
+                <h3>Visual Excellence</h3>
+                <p>Clean, attractive, and impactful designs following modern industrial design systems.</p>
+            </div>
+            <div class="fs-card">
+                <i class="fa-solid fa-brain"></i>
+                <h3>User Centricity</h3>
+                <p>We focus on psychology, usability, and seamless user flow optimization.</p>
+            </div>
+            <div class="fs-card">
+                <i class="fa-solid fa-diagram-project"></i>
+                <h3>Prototypes</h3>
+                <p>Interactive prototypes that allow you to visualize and test the product before development.</p>
+            </div>
+            <div class="fs-card">
+                <i class="fa-solid fa-shield-halved"></i>
+                <h3>Brand Strategy</h3>
+                <p>Designs built to match your brand tone, color psychology, and business goals.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section class="fs-services pt-section">
+        <h2 class="section-title text-center">Our <span class="text-glow">Design</span> Services</h2>
+        <p class="section-subtitle text-center">Creative and seamless UI/UX services for websites, apps, and SaaS platforms.</p>
+
+        <div class="fs-services-grid">
+            <div class="fs-service-box">
+                <i class="fa-solid fa-pencil-ruler icon-red"></i>
+                <h3>UI Design</h3>
+                <p>Modern, beautiful, responsive, and brand-driven interface design.</p>
+            </div>
+            <div class="fs-service-box">
+                <i class="fa-solid fa-users icon-red"></i>
+                <h3>UX Research</h3>
+                <p>User personas, journey mapping, analytics, and usability testing.</p>
+            </div>
+            <div class="fs-service-box">
+                <i class="fa-solid fa-object-group icon-red"></i>
+                <h3>Prototyping</h3>
+                <p>Interactive prototypes focused on visualizing complex user interactions.</p>
+            </div>
+            <div class="fs-service-box">
+                <i class="fa-solid fa-laptop-code icon-red"></i>
+                <h3>Design Systems</h3>
+                <p>Reusable components, typography, and strictly defined branding guidelines.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- TECHNOLOGIES marquee -->
+    <section class="pt-section text-center pt-tools-section">
+        <h2 class="section-title">Design <span class="text-glow">Ecosystem</span></h2>
+        <p class="section-subtitle">Industry-leading tools for research, wireframing, and interactive prototyping.</p>
+        
+        <div class="tools-marquee">
+            <div class="tools-track">
+                <div class="tool-item" onclick="openToolModal('figma')"><i class="fa-brands fa-figma"></i><span>Figma</span></div>
+                <div class="tool-item" onclick="openToolModal('xd')"><i class="fa-solid fa-vector-square"></i><span>Adobe XD</span></div>
+                <div class="tool-item" onclick="openToolModal('photoshop')"><i class="fa-solid fa-image"></i><span>Photoshop</span></div>
+                <div class="tool-item" onclick="openToolModal('illustrator')"><i class="fa-solid fa-bezier-curve"></i><span>Illustrator</span></div>
+                <div class="tool-item" onclick="openToolModal('miro')"><i class="fa-solid fa-diagram-project"></i><span>Miro</span></div>
+                <div class="tool-item" onclick="openToolModal('github')"><i class="fa-brands fa-github"></i><span>GitHub</span></div>
+                <div class="tool-item" onclick="openToolModal('notion')"><i class="fa-solid fa-book"></i><span>Notion</span></div>
+                <!-- duplicates -->
+                <div class="tool-item" onclick="openToolModal('figma')"><i class="fa-brands fa-figma"></i><span>Figma</span></div>
+                <div class="tool-item" onclick="openToolModal('xd')"><i class="fa-solid fa-vector-square"></i><span>Adobe XD</span></div>
+                <div class="tool-item" onclick="openToolModal('photoshop')"><i class="fa-solid fa-image"></i><span>Photoshop</span></div>
+                <div class="tool-item" onclick="openToolModal('illustrator')"><i class="fa-solid fa-bezier-curve"></i><span>Illustrator</span></div>
+                <div class="tool-item" onclick="openToolModal('miro')"><i class="fa-solid fa-diagram-project"></i><span>Miro</span></div>
+                <div class="tool-item" onclick="openToolModal('github')"><i class="fa-brands fa-github"></i><span>GitHub</span></div>
+                <div class="tool-item" onclick="openToolModal('notion')"><i class="fa-solid fa-book"></i><span>Notion</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROCESS SECTION -->
+    <section class="fs-process pt-section">
+        <h2 class="section-title text-center">Creative <span class="text-glow">Process</span></h2>
+        <div class="fs-process-steps">
+            <div class="step-box">
+                <span class="step-number">01</span>
+                <h3>Research</h3>
+                <p>Understanding user behavior, competitor analysis, and project goals.</p>
+            </div>
+            <div class="step-box">
+                <span class="step-number">02</span>
+                <h3>Wireframing</h3>
+                <p>Defining the structural layout and user journey flows for the product.</p>
+            </div>
+            <div class="step-box">
+                <span class="step-number">03</span>
+                <h3>Visual Design</h3>
+                <p>Creating beautiful UI with typography, color palettes, and icons.</p>
+            </div>
+            <div class="step-box">
+                <span class="step-number">04</span>
+                <h3>Prototyping</h3>
+                <p>Building interactive prototypes to simulate real-world user experience.</p>
+            </div>
+            <div class="step-box">
+                <span class="step-number">05</span>
+                <h3>Final Testing</h3>
+                <p>Refining every detail based on usability testing and feedback.</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ================= ROADMAP PREVIEW SECTION ================= -->
+    <section class="roadmap-preview-section pt-section">
+        <div class="roadmap-preview-container">
+            <h2 class="section-title text-center">Design <span class="text-glow">Roadmap</span></h2>
+            <p class="section-subtitle text-center">Your step-by-step path to becoming a Professional UI/UX Designer.</p>
+            
+            <div class="roadmap-timeline-line"></div>
+            
+            <div class="roadmap-preview-items">
+                <div class="roadmap-preview-item">
+                    <div class="roadmap-central-dot"></div>
+                    <div class="roadmap-content-box">
+                        <h3>Research & Strategy</h3>
+                        <p>Master User Research, Persona building, and structural Wireframing for digital products.</p>
+                    </div>
+                </div>
+                
+                <div class="roadmap-preview-item">
+                    <div class="roadmap-central-dot"></div>
+                    <div class="roadmap-content-box">
+                        <h3>Visual Engineering</h3>
+                        <p>Deep dive into Figma, Typography, Color Theory, and High-Fidelity Interface Design.</p>
+                    </div>
+                </div>
+                
+                <div class="roadmap-preview-item">
+                    <div class="roadmap-central-dot"></div>
+                    <div class="roadmap-content-box">
+                        <h3>Systems & Handoff</h3>
+                        <p>Build advanced Design Systems, interactive Prototypes, and master the developer handoff process.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="roadmap-cta">
+                <a href="ui-ux-map.html" target="_blank" class="btn-outline">View Detailed Roadmap</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section class="fs-faq pt-section">
+        <h2 class="section-title text-center">UI/UX Course <span class="text-glow">FAQ</span></h2>
+        <div class="faq-accordion">
+            <div class="faq-item">
+                <div class="faq-header">
+                    <span>1. What design tools are covered?</span>
+                    <i class="fas fa-plus"></i>
+                </div>
+                <div class="faq-content">
+                    <p>We primarily focus on Figma for industry-standard collaboration, along with Adobe XD, Photoshop, and Illustrator for specialized asset design.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-header">
+                    <span>2. Do I need to know how to code?</span>
+                    <i class="fas fa-plus"></i>
+                </div>
+                <div class="faq-content">
+                    <p>No coding knowledge is required. UI/UX design focuses entirely on user experience, visual design, and interface planning — not programming.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-header">
+                    <span>3. Will I build a portfolio?</span>
+                    <i class="fas fa-plus"></i>
+                </div>
+                <div class="faq-content">
+                    <p>Yes. Throughout the course, you will work on multiple live case studies and build a professional portfolio on Behance or Dribbble.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-header">
+                    <span>4. Do I get certification?</span>
+                    <i class="fas fa-plus"></i>
+                </div>
+                <div class="faq-content">
+                    <p>Yes, upon successful completion of your core projects, you receive a verified DSS Professional UI/UX Designer certification.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tool Modal -->
+    <div id="toolModal" class="tool-modal">
+        <div class="tool-modal-content">
+            <span class="tool-close" onclick="closeToolModal()">&times;</span>
+            <div class="tool-modal-header">
+              <i id="modalIcon" class="fas fa-cog"></i>
+              <h2 id="modalTitle">Tool Name</h2>
+            </div>
+            <p id="modalDesc">Details about the tool will go here.</p>
+        </div>
+    </div>
+</main>
+
+<!-- Floating WhatsApp -->
+<a href="https://wa.me/9459534453" class="whatsapp-float" target="_blank">
+    <i class="fa-brands fa-whatsapp"></i>
+</a>
+
+<!-- Essential Scripts -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js"></script>
+<script src="../../script.js"></script>
+<script src="../internships/internship.js"></script>
+
+<script>
+    // Initialize standard buy flow
+    initBuyDropdown('ui-ux-design');
+</script>
+
+<script src="../footer.js"></script>
+</body>
+</html>
+

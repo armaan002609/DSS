@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="theme-color" content="#050505">
+    <link rel="icon" type="image/png" href="../../images/favicon.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4 Weeks Internship Program | DarkSpaceSecurity</title>
+
+    <!-- GLOBAL CSS -->
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="internship.css">
+
+    <!-- ICONS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<!-- Standard Backgrounds -->
+<canvas id="space-bg"></canvas>
+<div id="vanta-bg"></div>
+
+<!-- Standard Navigation (Injected via JS) -->
+<script src="../navbar.js"></script>
+
+<!-- ================= HERO SECTION ================= -->
+<main class="page-content">
+    <section class="pt-hero">
+        <div class="pt-hero-text">
+            <h1 class="hero-title">4 Weeks <span class="text-glow">Internship Program</span></h1>
+            <p class="hero-desc">
+                Kickstart your professional journey with DSS’s structured 4-weeks internship.
+                Gain real-world experience, work on industry-level tasks, and build confidence
+                for your future career.
+            </p>
+                                                                                                                                            <div class="hero-buttons">
+                    <button onclick="addToCartUI(event, '4 Weeks Internship', 15000, 'Internship', 'int_4w')" class="btn-solid">Add to Cart</button>
+                    <a href="../contact.html" class="btn-outline">Contact Us</a>
+                </div>
+        </div>
+        <div class="pt-hero-image">
+            <div class="dashboard-ui">
+                <img decoding="async" loading="lazy" src="../../images/internship-hero.jpg" alt="Internship Hero" style="width: 100%; border-radius: 12px; box-shadow: 0 10px 30px rgba(255, 0, 0, 0.2);">
+            </div>
+        </div>
+    </section>
+
+    <!-- INTRO SECTION -->
+    <section class="va-intro pt-section">
+        <div class="va-content">
+            <div class="va-left">
+                <img decoding="async" loading="lazy" src="../../images/internship-intro.jpg" alt="Internship Intro" class="glass-img">
+            </div>
+            <div class="va-right">
+                <h2 class="section-title">What is a <span class="text-glow">4 Weeks Internship?</span></h2>
+                <p class="section-subtitle" style="margin-left: 0; text-align: left;">
+                    A short-term, intensive internship designed to give students hands-on exposure
+                    to real industry tasks, professional workflows, and practical learning.
+                </p>
+                <p class="section-subtitle" style="margin-left: 0; text-align: left;">
+                    The program helps students understand how real projects work,
+                    develop teamwork skills, follow deadlines, and experience a professional environment.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERNSHIP PROCESS -->
+    <section class="va-services pt-section">
+        <h2 class="section-title text-center">4 Weeks <span class="text-glow">Internship Process</span></h2>
+        <p class="section-subtitle text-center">A structured weekly roadmap designed to provide maximum industry exposure.</p>
+
+        <div class="grid-4-col">
+            <div class="feature-card">
+                <i class="fa-solid fa-calendar-week icon-red"></i>
+                <h3>Week 1 – Orientation</h3>
+                <p>Introduction to tools, workflow setup, documentation format, and task assignment system.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fa-solid fa-gears icon-red"></i>
+                <h3>Week 2 – Execution</h3>
+                <p>Students begin working on real tasks, industry-level assignments, and daily reporting.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fa-solid fa-rocket icon-red"></i>
+                <h3>Week 3 – Projects</h3>
+                <p>Start building a mini-project or contribute to a live project with expert guidance.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fa-solid fa-award icon-red"></i>
+                <h3>Week 4 – Review</h3>
+                <p>Final project submission, evaluation, performance review, and certificate issuance.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHAT STUDENTS RECEIVE -->
+    <section class="va-process pt-section">
+        <h2 class="section-title text-center">What Students <span class="text-glow">Receive</span></h2>
+        <p class="section-subtitle text-center">Every intern receives structured training experience and valuable recognition.</p>
+
+        <div class="grid-4-col">
+            <div class="service-box">
+                <h3 class="step-num">01</h3>
+                <h3>Certificate</h3>
+                <p>Issued after successful completion of the 4-weeks program.</p>
+            </div>
+            <div class="service-box">
+                <h3 class="step-num">02</h3>
+                <h3>Experience</h3>
+                <p>Hands-on work on real or simulated industry projects.</p>
+            </div>
+            <div class="service-box">
+                <h3 class="step-num">03</h3>
+                <h3>Skills</h3>
+                <p>Improve teamwork, communication, and technical discipline.</p>
+            </div>
+            <div class="service-box">
+                <h3 class="step-num">04</h3>
+                <h3>Report</h3>
+                <p>A detailed assessment of your progress and growth areas.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- GENERAL TOOLS USED -->
+    <section class="pt-section text-center pt-tools-section">
+        <h2 class="section-title">Tools & <span class="text-glow">Platforms</span></h2>
+        <p class="section-subtitle">Common tools used during various internship tasks.</p>
+        
+        <div class="tools-marquee">
+            <div class="tools-track">
+                <div class="tool-item" onclick="openToolModal('drive')"><i class="fa-brands fa-google-drive"></i><span>Google Drive</span></div>
+                <div class="tool-item" onclick="openToolModal('trello')"><i class="fa-brands fa-trello"></i><span>Trello</span></div>
+                <div class="tool-item" onclick="openToolModal('github')"><i class="fa-brands fa-github"></i><span>GitHub</span></div>
+                <div class="tool-item" onclick="openToolModal('zoom')"><i class="fas fa-video"></i><span>Zoom / Meet</span></div>
+                <div class="tool-item" onclick="openToolModal('notion')"><i class="fas fa-book"></i><span>Notion</span></div>
+                <!-- duplicates -->
+                <div class="tool-item" onclick="openToolModal('drive')"><i class="fa-brands fa-google-drive"></i><span>Google Drive</span></div>
+                <div class="tool-item" onclick="openToolModal('trello')"><i class="fa-brands fa-trello"></i><span>Trello</span></div>
+                <div class="tool-item" onclick="openToolModal('github')"><i class="fa-brands fa-github"></i><span>GitHub</span></div>
+                <div class="tool-item" onclick="openToolModal('zoom')"><i class="fas fa-video"></i><span>Zoom / Meet</span></div>
+                <div class="tool-item" onclick="openToolModal('notion')"><i class="fas fa-book"></i><span>Notion</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="pt-section faq-section">
+        <h2 class="section-title text-center">Internship <span class="text-glow">FAQ</span></h2>
+        <p class="section-subtitle text-center">Common questions asked by students before joining.</p>
+        
+        <div class="faq-accordion">
+            <div class="faq-item">
+                <div class="faq-header">
+                    <span>1. Is this internship beginner-friendly?</span>
+                    <i class="fas fa-plus"></i>
+                </div>
+                <div class="faq-content">
+                    <p>Yes, the internship is suitable for beginners and college students with basic technical knowledge.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-header">
+                    <span>2. Will I get a certificate?</span>
+                    <i class="fas fa-plus"></i>
+                </div>
+                <div class="faq-content">
+                    <p>Yes, an Internship Certificate is provided after successful completion of all tasks and projects.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-header">
+                    <span>3. Is the internship online or offline?</span>
+                    <i class="fas fa-plus"></i>
+                </div>
+                <div class="faq-content">
+                    <p>It can be conducted either online or offline depending on availability and program batch.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-header">
+                    <span>4. Will I get project experience?</span>
+                    <i class="fas fa-plus"></i>
+                </div>
+                <div class="faq-content">
+                    <p>Yes — students work on tasks and a mini-project in Week 3 and Week 4.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal -->
+    <div id="toolModal" class="tool-modal">
+        <div class="tool-modal-content">
+            <span class="tool-close" onclick="closeToolModal()">&times;</span>
+            <div class="tool-modal-header">
+              <i id="modalIcon" class="fas fa-cog"></i>
+              <h2 id="modalTitle">Tool Name</h2>
+            </div>
+            <p id="modalDesc">Details about the tool will go here.</p>
+        </div>
+    </div>
+</main>
+
+<!-- WHATSAPP -->
+<a href="https://wa.me/9459534453" class="whatsapp-float" target="_blank">
+    <i class="fa-brands fa-whatsapp"></i>
+</a>
+
+<!-- Scripts -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js"></script>
+<script src="../../script.js"></script>
+<script src="internship.js"></script>
+
+<script src="../footer.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="theme-color" content="#050505">
+    <link rel="icon" type="image/png" href="../images/favicon.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>User Dashboard | Dark Space Security</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <!-- Background Effects -->
+    <canvas id="space-bg"></canvas>
+    <div id="vanta-bg"></div>
+
+    <!-- Inject Navbar -->
+    <script src="navbar.js"></script>
+
+    <main class="dashboard-page">
+        <div class="dashboard-container">
+            <!-- Sidebar -->
+            <aside class="dashboard-sidebar">
+                <div class="user-profile-card">
+                    <div class="profile-avatar" id="userAvatar">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <div class="profile-info">
+                        <h2 id="userName">Loading...</h2>
+                        <p id="userEmail">Fetching data...</p>
+                        <span class="badge badge-red">Active Agent</span>
+                        <div id="assignedInstructorDisplay" style="margin-top: 10px; font-size: 11px; color: #00ffcc; display: none;">
+                            <i class="fas fa-user-tie"></i> Assigned Instructor: <span id="assignedInstructorName" style="color: #fff; font-weight: bold;">...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <nav class="side-nav" id="sidebarNav">
+                    <a href="#" class="nav-link active" data-section="overview"><i class="fas fa-th-large"></i> Overview</a>
+                    <a href="#" class="nav-link" data-section="courses"><i class="fas fa-graduation-cap"></i> My Courses</a>
+                    <a href="#" class="nav-link" data-section="certificates"><i class="fas fa-certificate"></i> Certificates</a>
+                    <a href="#" class="nav-link" data-section="classroom"><i class="fas fa-chalkboard-teacher"></i> Classroom</a>
+                    <!-- <a href="#" class="nav-link" data-section="labs"><i class="fas fa-shield-alt"></i> Security Lab</a> -->
+                    <a href="#" class="nav-link" data-section="settings"><i class="fas fa-cog"></i> Settings</a>
+                    <a href="#" class="nav-link admin-only" data-section="admin" style="display: none;"><i class="fas fa-user-shield"></i> Admin Panel</a>
+                    <button id="logoutBtn" class="logout-action"><i class="fas fa-sign-out-alt"></i> Terminate Session</button>
+                </nav>
+            </aside>
+
+            <!-- Main Content Area -->
+            <section class="dashboard-content">
+                <header class="content-header">
+                    <div class="welcome-text">
+                        <h1 id="pageTitle"><span style="color: #fff;">Mission</span> <span class="text-glow">Control</span></h1>
+                        <p id="pageSubtitle">Welcome back, operative. System status: <span class="status-dot"></span> <span class="text-green">All Clear</span></p>
+                    </div>
+                    <div class="system-time" id="clock">00:00:00 UTC</div>
+                </header>
+
+                <!-- SECTION: OVERVIEW -->
+                <div id="overviewSection" class="dash-section active">
+                    <!-- Stats Grid -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-book-open"></i></div>
+                            <div class="stat-data">
+                                <h3>Enrolled</h3>
+                                <div class="stat-value">00</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+                            <div class="stat-data">
+                                <h3>Completed</h3>
+                                <div class="stat-value">00</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-medal"></i></div>
+                            <div class="stat-data">
+                                <h3>Certificates</h3>
+                                <div class="stat-value">00</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-bolt"></i></div>
+                            <div class="stat-data">
+                                <h3>Exp Points</h3>
+                                <div class="stat-value">0</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Main Grid -->
+                    <div class="main-grid">
+                        <!-- Left: Course List -->
+                        <div class="grid-section">
+                            <div class="section-head">
+                                <h3>Current Operations</h3>
+                                <a href="#" class="view-all-courses">View All</a>
+                            </div>
+                            <div class="course-cards-mini" id="overviewCourseList">
+                                <!-- Populated via JS -->
+                            </div>
+                        </div>
+
+                        <!-- Right: Security Feed -->
+                        <div class="grid-section">
+                            <div class="section-head">
+                                <h3>Intelligence Feed</h3>
+                            </div>
+                            <div class="security-feed">
+                                <div class="feed-item">
+                                    <span class="feed-time">Just now</span>
+                                    <p><strong>System initialized.</strong> Your operative profile is now active on the DSS network.</p>
+                                </div>
+                                <div class="feed-item">
+                                    <span class="feed-time">1m ago</span>
+                                    <p><strong>Database:</strong> Your secure cloud storage has been partitioned.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECTION: MY COURSES -->
+                <div id="coursesSection" class="dash-section">
+                    <div class="grid-section full-width">
+                        <div class="section-head">
+                            <h3>Full Operation History</h3>
+                        </div>
+                        <div class="course-grid-full" id="fullCourseList">
+                            <!-- Populated via JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECTION: CERTIFICATES -->
+                <div id="certificatesSection" class="dash-section">
+                    <div class="grid-section empty-view">
+                        <div class="empty-state">
+                            <i class="fas fa-award icon-large"></i>
+                            <h3>No Certificates Issued</h3>
+                            <p>Complete your first operation to earn a verified DSS certificate.</p>
+                            <a href="courses/cyber-security.html" class="btn-outline">Start Training</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECTION: LABS -->
+                <div id="labsSection" class="dash-section">
+                    <div class="grid-section">
+                        <h3>Virtual Labs</h3>
+                        <p class="section-desc">Practical environments for offensive and defensive training.</p>
+                        <div class="lab-grid">
+                            <div class="lab-card locked">
+                                <i class="fas fa-lock"></i>
+                                <h4>OWASP Top 10 Lab</h4>
+                                <p>Unlock by completing Web Hacking Level 1</p>
+                            </div>
+                            <div class="lab-card locked">
+                                <i class="fas fa-lock"></i>
+                                <h4>Metasploit Sandbox</h4>
+                                <p>Unlock by completing Ethical Hacking Level 2</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECTION: CLASSROOM -->
+                <div id="classroomSection" class="dash-section">
+                    <div class="main-grid" style="grid-template-columns: 2fr 1fr; gap: 20px;">
+                        <!-- Left: Feed & Assignments -->
+                        <div class="grid-section" style="grid-column: span 2;">
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                                <!-- SYLLABUS FEED -->
+                                <div class="dash-card" style="background: rgba(0,0,0,0.2); border: 1px solid rgba(0,255,204,0.1); border-radius: 12px; padding: 20px;">
+                                    <div class="card-header" style="margin-bottom: 15px; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 10px;">
+                                        <h3 style="color: #00ffcc; font-size: 16px; margin: 0;"><i class="fas fa-book"></i> Training Curriculum</h3>
+                                    </div>
+                                    <div id="syllabusFeed" class="security-feed" style="max-height: 250px; overflow-y: auto;">
+                                        <div class="empty-state" style="color: #fff;">Intercepting curriculum data...</div>
+                                    </div>
+                                </div>
+
+                                <!-- MODULE ROADMAP (NEW) -->
+                                <div class="dash-card" style="background: rgba(0,0,0,0.2); border: 1px solid rgba(0,255,204,0.1); border-radius: 12px; padding: 20px; margin-top: 20px;">
+                                    <div class="card-header" style="margin-bottom: 15px; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 10px;">
+                                        <h3 style="color: #00ffcc; font-size: 16px; margin: 0;"><i class="fas fa-layer-group"></i> Operational Roadmap</h3>
+                                    </div>
+                                    <div id="classroomModuleList" class="security-feed" style="max-height: 400px; overflow-y: auto;">
+                                        <div class="empty-state" style="color: #fff;">Decoding module structure...</div>
+                                    </div>
+                                </div>
+
+                                <!-- ASSIGNMENT FEED -->
+                                <div class="dash-card" style="background: rgba(0,0,0,0.2); border: 1px solid rgba(255,0,0,0.1); border-radius: 12px; padding: 20px;">
+                                    <div class="card-header" style="margin-bottom: 15px; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 10px;">
+                                        <h3 style="color: #ff0000; font-size: 16px; margin: 0;"><i class="fas fa-tasks"></i> Mission Assignments</h3>
+                                    </div>
+                                    <div id="assignmentFeed" class="security-feed" style="max-height: 500px; overflow-y: auto;">
+                                        <div class="empty-state" style="color: #fff;">Monitoring assignment uplink...</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right: Live Sessions & Personalized Tasks -->
+                        <div class="grid-section">
+                            <div class="section-head">
+                                <h3>Live Operations</h3>
+                            </div>
+                            <div id="meetingList" style="margin-bottom: 30px;">
+                                <!-- Meeting Links -->
+                                <div class="empty-state" style="padding: 10px;">
+                                    <p style="font-size: 11px;">No active meeting links found.</p>
+                                </div>
+                            </div>
+
+                            <div class="section-head">
+                                <h3>Personal Tasks</h3>
+                            </div>
+                            <div id="studentPersonalTasks">
+                                <!-- Specific tasks for this student -->
+                                <div class="empty-state" style="padding: 10px;">
+                                    <p style="font-size: 11px;">No individual tasks assigned.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECTION: SETTINGS -->
+                <div id="settingsSection" class="dash-section">
+                    <div class="grid-section settings-container">
+                        <form id="settingsForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Display Name</label>
+                                    <input type="text" id="settingsName" placeholder="Update your alias">
+                                </div>
+                                <div class="form-group">
+                                    <label>Email Address</label>
+                                    <input type="email" id="settingsEmail" disabled title="Email cannot be changed">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Bio / operative Status</label>
+                                <textarea id="settingsBio" placeholder="Tell the community about your expertise..."></textarea>
+                            </div>
+                            <button type="submit" class="auth-btn btn-primary">Save Changes</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- SECTION: ADMIN -->
+                <div id="adminSection" class="dash-section">
+                    <!-- Admin Summary Stats -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon" style="color: #ff0000;"><i class="fas fa-users-viewfinder"></i></div>
+                            <div class="stat-data">
+                                <h3>Total Operatives</h3>
+                                <div class="stat-value" id="totalUsersCount">0</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="color: #ff0000;"><i class="fas fa-user-tie"></i></div>
+                            <div class="stat-data">
+                                <h3>Instructors</h3>
+                                <div class="stat-value" id="totalInstructorsCount">0</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="color: #ff0000;"><i class="fas fa-bullhorn"></i></div>
+                            <div class="stat-data">
+                                <h3>Campaign</h3>
+                                <div class="stat-value" id="campaignStatusText">Inactive</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid-section full-width">
+                        <div class="section-head">
+                            <h3><span style="color: #fff;">System</span> <span class="text-glow" style="color: #ff0000;">Overwatch</span></h3>
+                            <p style="color: #888; font-size: 13px;">Authorized administrative uplink. System status: <span style="color: #00ff88;">Secure</span></p>
+                        </div>
+
+                        <!-- 1. Registered Operatives Table -->
+                        <div style="margin-bottom: 40px;">
+                            <h4 style="color: #fff; margin-bottom: 15px; font-size: 16px;"><i class="fas fa-users"></i> Registered Operatives</h4>
+                            <div class="admin-table-container">
+                                <table class="admin-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Name</th>
+                                            <th>Email</th>
+                                            <th>Phone</th>
+                                            <th>Services / Courses</th>
+                                            <th>Instructor</th>
+                                            <th>Offer Info</th>
+                                            <th>Paid (₹)</th>
+                                            <th>Claimed At</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="adminUserList">
+                                        <tr><td colspan="6">Loading operatives...</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <hr style="border: 0; border-top: 1px solid rgba(255, 255, 255, 0.1); margin: 40px 0;">
+
+                        <!-- 2. Visual Offer Editor -->
+                        <div class="offer-editor-container">
+                            <div class="section-head">
+                                <h4 style="color: #fff; font-size: 16px;"><i class="fas fa-magic"></i> Visual Offer Editor</h4>
+                                <div id="offerStatusBadge" class="status-badge inactive">Inactive</div>
+                            </div>
+                            
+                            <div class="editor-grid">
+                                <!-- LEFT: FORM -->
+                                <div class="editor-form-pane">
+                                    <form id="offerManagementForm" class="offer-admin-form">
+                                        <div class="form-section-title">Header & Pricing</div>
+                                        <div class="form-row">
+                                            <div class="form-group">
+                                                <label>Main Title</label>
+                                                <input type="text" id="offerTitle" placeholder="e.g. Break into tech.">
+                                            </div>
+                                            <div class="form-group">
+                                                <label>Price Text</label>
+                                                <input type="text" id="offerPrice" placeholder="e.g. Starting at just ₹7,999">
+                                            </div>
+                                        </div>
+                                        <div class="form-row">
+                                            <div class="form-group">
+                                                <label>Batch Info (Badge)</label>
+                                                <input type="text" id="offerBatch" placeholder="e.g. Limited seats — Mohali batch...">
+                                            </div>
+                                            <div class="form-group">
+                                                <label>Deadline Date</label>
+                                                <input type="text" id="offerDeadline" placeholder="e.g. 31 May 2026">
+                                            </div>
+                                        </div>
+
+                                        <div class="form-section-title">Description & Stats</div>
+                                        <div class="form-group">
+                                            <label>Sub-description</label>
+                                            <textarea id="offerDesc" rows="2" placeholder="Hands-on training..."></textarea>
+                                        </div>
+                                        <div class="form-row three-cols">
+                                            <div class="form-group">
+                                                <label>Stat 1 (e.g. 13+)</label>
+                                                <input type="text" id="offerStat1" placeholder="13+">
+                                                <input type="text" id="offerStat1Label" placeholder="courses" class="small-input">
+                                            </div>
+                                            <div class="form-group">
+                                                <label>Stat 2 (e.g. 30-180)</label>
+                                                <input type="text" id="offerStat2" placeholder="30-180">
+                                                <input type="text" id="offerStat2Label" placeholder="day programs" class="small-input">
+                                            </div>
+                                            <div class="form-group">
+                                                <label>Stat 3 (e.g. 10%)</label>
+                                                <input type="text" id="offerStat3" placeholder="10%">
+                                                <input type="text" id="offerStat3Label" placeholder="early bird off" class="small-input">
+                                            </div>
+                                        </div>
+
+                                        <div class="form-section-title">Meta & Contact</div>
+                                        <div class="form-row">
+                                            <div class="form-group">
+                                                <label>Call Us Number</label>
+                                                <input type="text" id="offerPhone" placeholder="+91-62831-48581">
+                                            </div>
+                                            <div class="form-group">
+                                                <label>Location Footer</label>
+                                                <input type="text" id="offerLocation" placeholder="IT Park, Sector 73, Mohali">
+                                            </div>
+                                        </div>
+
+                                        <div class="offer-actions" style="border:none; margin-top:10px; padding-top:0;">
+                                            <button type="submit" class="auth-btn btn-primary">Save Changes</button>
+                                            <button type="button" id="toggleOfferBtn" class="auth-btn btn-outline">Start Campaign</button>
+                                        </div>
+                                    </form>
+                                    
+                                    <div class="offer-stats-row" style="margin-top: 20px;">
+                                        <div class="offer-stat-box">
+                                            <span class="label">Total Enrollments</span>
+                                            <span id="offerEnrollmentCount" class="value">0</span>
+                                        </div>
+                                        <div class="offer-stat-box">
+                                            <span class="label">Started At</span>
+                                            <span id="offerStartTime" class="value">--/--/--</span>
+                                        </div>
+                                    </div>
+
+                                    <!-- Campaign Termination Tool -->
+                                    <div class="campaign-actions" style="margin-top: 20px; display: flex; gap: 15px;">
+                                        <button id="terminateCampaignBtn" class="edit-btn" style="flex: 1; background: rgba(255,0,0,0.05); border: 1px solid rgba(255,0,0,0.2); color: #ff0000; padding: 12px; border-radius: 10px; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; transition: all 0.3s;">
+                                            <i class="fas fa-power-off"></i> Terminate Current Campaign
+                                        </button>
+                                    </div>
+
+                                    <!-- Data Export Tool -->
+                                    <div class="admin-card export-tool" style="margin-top: 25px; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); padding: 25px; border-radius: 15px;">
+                                        <div class="card-head" style="margin-bottom: 20px;">
+                                            <h3 style="color: #fff; display: flex; align-items: center; gap: 10px;"><i class="fas fa-file-export" style="color: #fff;"></i> Intel Report Generator</h3>
+                                            <p style="color: #666; font-size: 0.9rem;">Export operative data and campaign intelligence in CSV format.</p>
+                                        </div>
+                                        <div class="export-controls" style="display: flex; gap: 15px; flex-wrap: wrap; align-items: flex-end;">
+                                            <div class="form-group" style="flex: 1; min-width: 150px;">
+                                                <label style="font-size: 11px; color: #888; text-transform: uppercase; letter-spacing: 1px; display: block; margin-bottom: 8px;">From Date</label>
+                                                <input type="date" id="exportFromDate" class="admin-input" style="width: 100%; background: #111; border: 1px solid #333; color: #fff; padding: 10px; border-radius: 8px;">
+                                            </div>
+                                            <div class="form-group" style="flex: 1; min-width: 150px;">
+                                                <label style="font-size: 11px; color: #888; text-transform: uppercase; letter-spacing: 1px; display: block; margin-bottom: 8px;">To Date</label>
+                                                <input type="date" id="exportToDate" class="admin-input" style="width: 100%; background: #111; border: 1px solid #333; color: #fff; padding: 10px; border-radius: 8px;">
+                                            </div>
+                                            <div class="export-actions" style="display: flex; gap: 10px;">
+                                                <button id="exportUsersBtn" class="edit-btn" style="background: #1a1a1a; border: 1px solid #333; color: #fff; padding: 10px 20px; border-radius: 8px; cursor: pointer; transition: all 0.3s;"><i class="fas fa-users"></i> Export Users</button>
+                                                <button id="exportCampaignsBtn" class="edit-btn" style="background: #1a1a1a; border: 1px solid #333; color: #fff; padding: 10px 20px; border-radius: 8px; cursor: pointer; transition: all 0.3s;"><i class="fas fa-chart-line"></i> Export Campaigns</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- RIGHT: LIVE PREVIEW -->
+                                <div class="editor-preview-pane">
+                                    <div class="preview-label">Live Preview (Mobile View)</div>
+                                    <div class="preview-card-container">
+                                        <!-- This will be rendered like the actual offer card -->
+                                        <div class="offer-card preview" id="liveOfferPreview">
+                                            <div class="offer-badge" id="p-batch">Limited seats — Mohali batch starting June 2026</div>
+                                            <h2 id="p-title">Break into tech.</h2>
+                                            <div class="offer-price" id="p-price">Starting at just <span>₹7,999</span></div>
+                                            <p class="offer-desc" id="p-desc">Hands-on training at IT Park, Mohali — designed for real jobs, not just certificates.</p>
+                                            
+                                            <div class="offer-stats">
+                                                <div class="stat-item">
+                                                    <strong id="p-s1">13+</strong>
+                                                    <span id="p-s1l">courses</span>
+                                                </div>
+                                                <div class="stat-item">
+                                                    <strong id="p-s2">30-180</strong>
+                                                    <span id="p-s2l">day programs</span>
+                                                </div>
+                                                <div class="stat-item">
+                                                    <strong id="p-s3">10%</strong>
+                                                    <span id="p-s3l">early bird off</span>
+                                                </div>
+                                            </div>
+
+                                            <div class="offer-footer">
+                                                <div class="footer-call">Call us: <span id="p-phone">+91-62831-48581</span></div>
+                                                <div class="footer-loc" id="p-loc">darkspacesecurity.io | IT Park, Sector 73, Mohali</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        <hr style="border: 0; border-top: 1px solid rgba(255, 255, 255, 0.1); margin: 40px 0;">
+
+                        <!-- 3. Campaign History Table -->
+                        <div style="margin-top: 40px;">
+                            <h4 style="color: #fff; margin-bottom: 15px; font-size: 16px;"><i class="fas fa-history"></i> Past Campaigns Performance</h4>
+                            <div class="admin-table-container">
+                                <table class="admin-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Campaign Title</th>
+                                            <th>Price Point</th>
+                                            <th>Dates</th>
+                                            <th>Enrollments</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="offerHistoryList">
+                                        <tr><td colspan="5">Loading history...</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MODAL: MODULE DETAILS (STUDENT VIEW) -->
+                <div id="moduleDetailsModal" class="modal-overlay" style="display: none;">
+                    <div class="modal-content" style="border-color: #00ffcc; max-width: 450px;">
+                        <div class="modal-header">
+                            <h3><i class="fas fa-layer-group"></i> Training Modules</h3>
+                            <button class="close-modal" onclick="document.getElementById('moduleDetailsModal').style.display='none'">&times;</button>
+                        </div>
+                        <div class="modal-body">
+                            <h4 id="detailCourseName" style="color: #fff; margin-bottom: 15px;">-</h4>
+                            <div id="moduleProgressList" style="max-height: 300px; overflow-y: auto;">
+                                <!-- Populated via JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+        </div>
+    </main>
+
+    <!-- ADMIN EDIT MODAL -->
+    <div id="editUserModal" class="modal-overlay">
+        <div class="modal-content admin-modal">
+
+            <div class="modal-header">
+                <h3><i class="fas fa-user-edit"></i> Edit Operative Details</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="adminEditForm">
+                <input type="hidden" id="editUserId">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="editUserName">
+                </div>
+                <div class="form-group">
+                    <label>System Role</label>
+                    <input type="text" id="editUserRole" readonly style="background: rgba(255,255,255,0.05); color: #888; border-color: rgba(255,255,255,0.1); cursor: not-allowed;">
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="text" id="editUserPhone">
+                </div>
+                <div class="form-group">
+                    <label>Assigned Instructor</label>
+                    <select id="editUserInstructor">
+                        <option value="">-- No Instructor Assigned --</option>
+                    </select>
+                    <small>Allot this student to a specific instructor for curriculum tracking.</small>
+                </div>
+                <div class="form-group">
+                    <label>Current Enrollment</label>
+                    <div id="courseDisplayArea" class="display-box">
+                        <span id="currentCourseText">N/A</span>
+                        <button type="button" id="showCourseDropdown" class="edit-btn small">Change</button>
+                    </div>
+                    <select id="editUserCourse" style="display: none;">
+                        <option value="">-- Select Option --</option>
+                        <option value="None">None / Clear Enrollment</option>
+                        <optgroup label="Cyber Security Services">
+                            <option value="Penetration Testing" data-price="45000">Penetration Testing (₹45,000)</option>
+                            <option value="VAPT Services" data-price="80000">VAPT Services (₹80,000)</option>
+                            <option value="OWASP & OSINT" data-price="99999">OWASP & OSINT (₹99,999)</option>
+                            <option value="Web Security Testing" data-price="55000">Web Security Testing (₹55,000)</option>
+                            <option value="Vulnerability Assessment & Scanning" data-price="85000">Vulnerability Assessment & Scanning (₹85,000)</option>
+                        </optgroup>
+                        <optgroup label="Development & IT Services">
+                            <option value="Web Development" data-price="5500">Web Development (₹5,500)</option>
+                            <option value="Hosting Services" data-price="35000">Hosting Services (₹35,000)</option>
+                            <option value="Digital Marketing" data-price="57000">Digital Marketing (₹57,000)</option>
+                            <option value="Graphic & UI/UX Services" data-price="11000">Graphic & UI/UX Services (₹11,000)</option>
+                            <option value="IT Consulting" data-price="85000">IT Consulting (₹85,000)</option>
+                            <option value="Cloud Services" data-price="95000">Cloud Services (₹95,000)</option>
+                            <option value="DevOps Services" data-price="120000">DevOps Services (₹1,20,000)</option>
+                            <option value="AI-Based Services" data-price="150000">AI-Based Services (₹1,50,000)</option>
+                            <option value="Digital Security Based Services" data-price="195000">Digital Security Based Services (₹1,95,000)</option>
+                        </optgroup>
+                        <optgroup label="Professional Courses & Internships">
+                            <option value="Full Stack Development" class="has-duration">Full Stack Development (Select Duration)</option>
+                            <option value="Mobile App Development" class="has-duration">Mobile App Development (Select Duration)</option>
+                            <option value="Java Development" class="has-duration">Java Development (Select Duration)</option>
+                            <option value="UI/UX Design" class="has-duration">UI/UX Design (Select Duration)</option>
+                            <option value="Cyber Security" class="has-duration">Cyber Security (Select Duration)</option>
+                            <option value="Ethical Hacking" class="has-duration">Ethical Hacking (Select Duration)</option>
+                            <option value="Web Hacking" class="has-duration">Web Hacking (Select Duration)</option>
+                            <option value="Artificial Intelligence" class="has-duration">Artificial Intelligence (Select Duration)</option>
+                            <option value="Data Analyst" class="has-duration">Data Analyst (Select Duration)</option>
+                            <option value="Generative AI" class="has-duration">Generative AI (Select Duration)</option>
+                            <option value="Data Science" class="has-duration">Data Science (Select Duration)</option>
+                            <option value="Python with AI & DL" class="has-duration">Python with AI & DL (Select Duration)</option>
+                            <option value="Python with AI & ML" class="has-duration">Python with AI & ML (Select Duration)</option>
+                            <option value="Cyber Security Internship" class="has-duration">Cyber Security Internship (Select Duration)</option>
+                            <option value="Full Stack Internship" class="has-duration">Full Stack Internship (Select Duration)</option>
+                            <option value="AI/ML Internship" class="has-duration">AI/ML Internship (Select Duration)</option>
+                            <option value="General Internship" class="has-duration">General Internship (Select Duration)</option>
+                        </optgroup>
+                    </select>
+                </div>
+
+                <div class="form-group" id="durationGroup" style="display: none;">
+                    <label>Select Duration</label>
+                    <select id="editUserDuration">
+                        <option value="4" data-price="15000">4 Weeks (₹15,000)</option>
+                        <option value="8" data-price="25000">8 Weeks (₹25,000)</option>
+                        <option value="12" data-price="31000">12 Weeks (₹31,000)</option>
+                        <option value="24" data-price="50000">24 Weeks (₹50,000)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Previous Paid Amount (₹)</label>
+                    <input type="number" id="editPrevPaid" step="0.01" readonly>
+                    <small>Fees already paid by user for the previous service.</small>
+                </div>
+                <div class="form-group">
+                    <label>New Service Price (₹)</label>
+                    <input type="number" id="editNewPrice" readonly>
+                </div>
+                <div class="form-group">
+                    <label>Balance Payable / Adjustment (₹)</label>
+                    <input type="number" id="editBalanceDue" readonly class="balance-due-highlight">
+                    <small>Amount user needs to pay for this change.</small>
+                    <div id="pricingWarning" style="display: none; color: #ff0000; font-weight: bold; text-align: center; margin: 10px 0; font-size: 0.85rem; padding: 10px; background: rgba(255,0,0,0.1); border-radius: 5px; border: 1px solid rgba(255,0,0,0.2);">
+                        <i class="fas fa-exclamation-triangle"></i> You cannot opt this service, select other one.
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-cancel close-modal">Cancel</button>
+                    <button type="submit" class="auth-btn btn-primary">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MANDATORY PHONE MODAL (For Google Sign-In Users) -->
+    <div id="mandatoryPhoneModal" class="modal-overlay" style="display: none; z-index: 10000; background: rgba(5,5,5,0.95); backdrop-filter: blur(10px);">
+        <div class="modal-content" style="max-width: 400px; border: 1px solid #ff0000; box-shadow: 0 0 30px rgba(255,0,0,0.2);">
+            <div class="modal-header">
+                <h3 style="color: #ff0000;"><i class="fas fa-phone-alt"></i> Finalizing Security Clearances</h3>
+            </div>
+            <div class="modal-body" style="padding: 20px;">
+                <p style="color: #ccc; font-size: 0.9rem; margin-bottom: 20px;">To ensure secure communication and enrollment tracking, please provide your primary contact number.</p>
+                <form id="mandatoryPhoneForm">
+                    <div class="form-group">
+                        <label style="color: #888; font-size: 11px; text-transform: uppercase;">Primary Contact Number</label>
+                        <div class="phone-input-group" style="display: flex; gap: 10px;">
+                            <select id="countryCode" style="width: 100px; background: #111; border: 1px solid #333; color: #fff; padding: 10px; border-radius: 8px;">
+                                <option value="+91" selected>+91 (IN)</option>
+                                <option value="+1">+1 (US)</option>
+                                <option value="+44">+44 (UK)</option>
+                                <option value="+971">+971 (UAE)</option>
+                                <option value="+61">+61 (AU)</option>
+                                <option value="+65">+65 (SG)</option>
+                                <option value="+81">+81 (JP)</option>
+                                <option value="+49">+49 (DE)</option>
+                                <option value="+33">+33 (FR)</option>
+                                <option value="+7">+7 (RU)</option>
+                                <option value="+86">+86 (CN)</option>
+                                <option value="+55">+55 (BR)</option>
+                                <option value="+27">+27 (ZA)</option>
+                            </select>
+                            <input type="tel" id="purePhone" placeholder="Mobile Number" required style="flex: 1; background: #111; border: 1px solid #333; color: #fff; padding: 10px; border-radius: 8px;">
+                        </div>
+                    </div>
+                    <button type="submit" class="auth-btn btn-primary" style="width: 100%; margin-top: 15px;">Complete Profile</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- CUSTOM DELETE CONFIRMATION MODAL -->
+    <div id="deleteConfirmModal" class="modal-overlay" style="display: none; z-index: 11000;">
+        <div class="modal-content delete-modal" style="max-width: 400px; border: 1px solid rgba(255,0,0,0.3); background: rgba(10,0,0,0.95); backdrop-filter: blur(20px); box-shadow: 0 0 50px rgba(255,0,0,0.15);">
+            <div class="modal-header" style="border-bottom: 1px solid rgba(255,0,0,0.1); padding: 15px 20px;">
+                <h3 style="color: #ff0000; font-size: 1.2rem; display: flex; align-items: center; gap: 10px; margin: 0;"><i class="fas fa-exclamation-triangle"></i> Security Alert</h3>
+                <button class="close-modal" style="background: none; border: none; color: #666; font-size: 1.5rem; cursor: pointer;">&times;</button>
+            </div>
+            <div class="modal-body" style="padding: 30px 20px; text-align: center;">
+                <div class="alert-icon" style="font-size: 3.5rem; color: #ff0000; margin-bottom: 15px; text-shadow: 0 0 20px rgba(255,0,0,0.4);">
+                    <i class="fas fa-user-slash"></i>
+                </div>
+                <h4 style="color: #fff; margin-bottom: 10px; font-size: 1.3rem;">Purge Operative Data?</h4>
+                <p style="color: #888; font-size: 0.9rem; line-height: 1.5;">You are about to permanently delete <span id="deleteUserNameText" style="color: #fff; font-weight: bold; border-bottom: 1px dashed #ff0000;"></span>. This action will wipe all their records from the secure database.</p>
+            </div>
+            <div class="modal-footer" style="display: flex; gap: 10px; border-top: 1px solid rgba(255,255,255,0.05); padding: 15px 20px;">
+                <button type="button" id="cancelDeleteBtn" class="btn-cancel" style="flex: 1; padding: 12px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #fff; border-radius: 8px; cursor: pointer; transition: all 0.3s;">Cancel</button>
+                <button type="button" id="confirmPurgeBtn" class="auth-btn btn-primary" style="flex: 1.5; padding: 12px; background: linear-gradient(45deg, #880000, #ff0000); border: none; color: #fff; font-weight: bold; border-radius: 8px; cursor: pointer; box-shadow: 0 5px 15px rgba(255,0,0,0.2);">Confirm Purge</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js"></script>
+    <!-- PDF Generation (jspdf) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="../script.js"></script>
+    <script type="module" src="dashboard.js"></script>
+<script src="footer.js"></script>
+</body>
+</html>
+

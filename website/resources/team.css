@@ -1,0 +1,193 @@
+/* who-we-are.css - Premium "Who We Are" page styles */
+
+.grid-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+    mask-image: radial-gradient(circle at center, black, transparent 80%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.fs-intro, .fs-mission, .pt-section {
+    position: relative;
+    overflow: hidden;
+}
+
+.fs-container, .pt-section-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 5%;
+}
+
+.text-glow {
+    color: #ff0000;
+    text-shadow: 0 0 15px rgba(255, 0, 0, 0.5);
+}
+
+
+.who-we-are-content {
+    padding-top: 0;
+}
+
+/* Hero Dashboard Adjustments */
+.pt-hero-image .dashboard-ui {
+    perspective: 1000px;
+}
+
+.pt-hero-image .dash-card {
+    position: relative;
+}
+
+.pt-hero-image .dash-card.float-1 {
+    transform: translateZ(50px);
+    z-index: 3;
+}
+
+.pt-hero-image .dash-card.float-2 {
+    transform: translateZ(30px) translateX(-40px) translateY(20px);
+    z-index: 2;
+}
+
+.pt-hero-image .dash-card.float-3 {
+    transform: translateZ(10px) translateX(30px) translateY(-10px);
+    z-index: 1;
+}
+
+/* Hero Right Image */
+.hero-right img {
+    width: 100%;
+    max-width: 550px;
+    border-radius: 20px;
+    box-shadow: 0 0 30px rgba(255, 0, 0, 0.2);
+    border: 1px solid rgba(255, 0, 0, 0.1);
+}
+
+/* Mission Section Overrides */
+.fs-mission {
+    background: rgba(10, 10, 10, 0.4);
+    backdrop-filter: blur(10px);
+}
+
+/* Tools Slider */
+.fs-tools {
+    padding: 80px 5%;
+    background: #050505;
+}
+
+.fs-tools-title {
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.fs-tools-subtitle {
+    text-align: center;
+    color: #888;
+    margin-bottom: 50px;
+}
+
+.fs-tools-slider {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+    mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+}
+
+.fs-tools-track {
+    display: flex;
+    gap: 40px;
+    width: max-content;
+    animation: slideTools 25s linear infinite;
+}
+
+@keyframes slideTools {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+.fs-tool-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    padding: 25px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    width: 160px;
+    transition: all 0.3s ease;
+}
+
+.fs-tool-box:hover {
+    background: rgba(255, 0, 0, 0.05);
+    border-color: rgba(255, 0, 0, 0.2);
+    transform: translateY(-5px);
+}
+
+.fs-tool-box img {
+    height: 50px;
+    object-fit: contain;
+}
+
+.fs-tool-box p {
+    font-size: 0.9rem;
+    color: #ccc;
+    font-weight: 500;
+}
+
+/* Process Section */
+.fs-process {
+    padding: 80px 5%;
+    background: #0a0a0a;
+}
+
+.fs-process-title {
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.fs-process-subtitle {
+    text-align: center;
+    color: #888;
+    margin-bottom: 50px;
+}
+
+/* FAQ Section */
+.fs-faq {
+    padding: 80px 5%;
+    background: #050505;
+}
+
+.fs-faq-title {
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.fs-faq-subtitle {
+    text-align: center;
+    color: #888;
+    margin-bottom: 50px;
+}
+
+.fs-faq-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* Responsive */
+@media (max-width: 968px) {
+    .hero-right img {
+        max-width: 100%;
+    }
+}

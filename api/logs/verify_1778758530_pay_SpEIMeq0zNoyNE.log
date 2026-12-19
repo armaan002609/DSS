@@ -1,0 +1,10 @@
+{
+    "time": "2026-05-14 11:35:30",
+    "input": {
+        "razorpay_order_id": "order_SpEI2MlzyISv2X",
+        "razorpay_payment_id": "pay_SpEIMeq0zNoyNE",
+        "razorpay_signature": "0a45a6fe275ae56bb884bf7bb275e3e866d1a092e411d79043247f2be3d197f1"
+    },
+    "secret_masked": "O9MX...nOoy",
+    "secret_full_len": 24
+}

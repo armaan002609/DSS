@@ -1,0 +1,198 @@
+/* ================= ABOUT PAGE CSS ================= */
+
+/* Container utilities */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 5%;
+}
+
+.about-main h2 {
+    font-size: 2.8rem;
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 40px;
+    color: #fff;
+}
+
+.about-main h2 span {
+    color: #ff0000;
+    text-shadow: 0 0 15px rgba(255, 0, 0, 0.4);
+}
+
+/* ================= ABOUT HERO ================= */
+.about-hero {
+    text-align: center;
+    padding: 100px 5% 80px;
+    background: radial-gradient(circle at center, rgba(255, 0, 0, 0.1) 0%, transparent 70%);
+}
+
+.about-hero-content h1 {
+    font-size: 4rem;
+    font-weight: 900;
+    margin-bottom: 20px;
+    color: #fff;
+}
+
+.about-hero-content h1 span {
+    color: #ff0000;
+    text-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
+}
+
+.about-hero-content p {
+    font-size: 1.3rem;
+    color: #ccc;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* ================= WHO WE ARE ================= */
+.about-section {
+    text-align: center;
+    padding: 60px 5%;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.about-section p {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    color: #ddd;
+}
+
+/* ================= MISSION & VISION ================= */
+.about-split {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    padding: 80px 5%;
+    justify-content: center;
+}
+
+.about-box {
+    flex: 1;
+    min-width: 300px;
+    background: rgba(20, 20, 20, 0.6);
+    border: 1px solid rgba(255, 0, 0, 0.2);
+    padding: 50px 40px;
+    border-radius: 20px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.about-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(255, 0, 0, 0.15);
+    border-color: #ff0000;
+}
+
+.about-box i {
+    font-size: 3.5rem;
+    color: #ff0000;
+    margin-bottom: 20px;
+    filter: drop-shadow(0 0 10px rgba(255, 0, 0, 0.5));
+}
+
+.about-box h3 {
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+    color: #fff;
+    font-weight: 700;
+}
+
+.about-box p {
+    color: #bbb;
+    line-height: 1.6;
+    font-size: 1.05rem;
+}
+
+/* ================= WHY CHOOSE DSS ================= */
+.about-features {
+    padding: 80px 5%;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.feature-box {
+    background: linear-gradient(145deg, rgba(20,20,20,0.8), rgba(10,10,10,0.9));
+    padding: 40px 30px;
+    border-radius: 16px;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+.feature-box:hover {
+    background: rgba(255, 0, 0, 0.05);
+    border-color: rgba(255, 0, 0, 0.3);
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(255, 0, 0, 0.1);
+}
+
+.feature-box i {
+    font-size: 2.5rem;
+    color: #ff0000;
+    margin-bottom: 20px;
+}
+
+.feature-box h4 {
+    font-size: 1.4rem;
+    margin-bottom: 15px;
+    color: #fff;
+    font-weight: 700;
+}
+
+.feature-box p {
+    color: #aaa;
+    line-height: 1.5;
+    font-size: 0.95rem;
+}
+
+/* ================= CTA ================= */
+.about-cta {
+    text-align: center;
+    padding: 100px 5%;
+    background: linear-gradient(to top, rgba(255, 0, 0, 0.05), transparent);
+    border-top: 1px solid rgba(255, 0, 0, 0.1);
+}
+
+.about-cta p {
+    font-size: 1.2rem;
+    color: #ccc;
+    margin-bottom: 30px;
+}
+
+.btn-solid {
+    display: inline-block;
+    padding: 15px 40px;
+    background: linear-gradient(45deg, #cc0000, #ff0000);
+    color: #fff;
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: 700;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    border: 1px solid #ff0000;
+}
+
+.btn-solid:hover {
+    background: transparent;
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
+    transform: translateY(-3px);
+    color: #fff;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .about-hero-content h1 { font-size: 2.8rem; }
+    .about-main h2 { font-size: 2.2rem; }
+    .about-split { flex-direction: column; }
+}

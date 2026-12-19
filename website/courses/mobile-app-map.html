@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="theme-color" content="#050505">
+    <link rel="icon" type="image/png" href="../../images/favicon.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile App Development Roadmap | DarkSpaceSecurity</title>
+
+    <!-- Global Styles -->
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="roadmap-page.css">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<!-- Starfield Background -->
+<canvas id="space-bg"></canvas>
+<div id="vanta-bg"></div>
+
+<!-- Global Navigation -->
+<script src="../navbar.js"></script>
+
+<main class="page-content">
+    <section id="roadmap">
+        <h1 class="roadmap-title">Mobile App <span class="text-glow">Roadmap</span></h1>
+
+        <div class="roadmap-container">
+            <div class="line"></div>
+
+            <!-- STEP 1: Foundation -->
+            <div class="roadmap-step left">
+                <div class="step-box">
+                    <h2>Mobile Fundamentals</h2>
+                    <p>Understanding screen sizes, density, mobile UI principles, and lifecycle events.</p>
+                </div>
+                <div class="dot"></div>
+            </div>
+
+            <!-- STEP 2: Logic -->
+            <div class="roadmap-step right">
+                <div class="step-box">
+                    <h2>Core Development (Kotlin/Swift)</h2>
+                    <p>OOP basics, high-level control flows, and core language syntax for mobile engineering.</p>
+                </div>
+                <div class="dot"></div>
+            </div>
+
+            <!-- STEP 3: API -->
+            <div class="roadmap-step left">
+                <div class="step-box">
+                    <h2>API & Networking</h2>
+                    <p>JSON parsing, Retrofit/Alamofire, and making secure asynchronous network calls.</p>
+                </div>
+                <div class="dot"></div>
+            </div>
+
+            <!-- CHECKPOINT 1 -->
+            <div class="checkpoint">
+                <div class="checkpoint-content">Checkpoint — Native Foundations</div>
+            </div>
+
+            <!-- STEP 4: State Management -->
+            <div class="roadmap-step right">
+                <div class="step-box">
+                    <h2>Architecture (MVVM)</h2>
+                    <p>Separating UI from business logic using modern patterns like LiveData and ViewModels.</p>
+                </div>
+                <div class="dot"></div>
+            </div>
+
+            <!-- STEP 5: Persistence -->
+            <div class="roadmap-step left">
+                <div class="step-box">
+                    <h2>Local Databases</h2>
+                    <p>Using Room or Core Data for persistent local storage and offline capabilities.</p>
+                </div>
+                <div class="dot"></div>
+            </div>
+
+            <!-- STEP 6: Firebase -->
+            <div class="roadmap-step right">
+                <div class="step-box">
+                    <h2>Backend (Firebase)</h2>
+                    <p>Real-time databases, authentication, cloud messaging, and crash reporting.</p>
+                </div>
+                <div class="dot"></div>
+            </div>
+
+            <!-- CHECKPOINT 2 -->
+            <div class="checkpoint">
+                <div class="checkpoint-content">Checkpoint — Full App Stack</div>
+            </div>
+
+            <!-- CROSS-PLATFORM SECTION -->
+            <h2 class="section-heading"><span>Advanced Track</span></h2>
+
+            <!-- STEP 7: Flutter/React Native -->
+            <div class="roadmap-step left">
+                <div class="step-box">
+                    <h2>Cross-Platform Frameworks</h2>
+                    <p>Mastering Flutter or React Native to deploy apps on both Android & iOS from one codebase.</p>
+                </div>
+                <div class="dot"></div>
+            </div>
+
+            <!-- STEP 8: Security -->
+            <div class="roadmap-step right">
+                <div class="step-box">
+                    <h2>App Security</h2>
+                    <p>Certificate pinning, proguard/obfuscation, and securing sensitive user data.</p>
+                </div>
+                <div class="dot"></div>
+            </div>
+
+            <!-- STEP 9: Testing -->
+            <div class="roadmap-step left">
+                <div class="step-box">
+                    <h2>Unit & UI Testing</h2>
+                    <p>Writing automated tests with Espresso or XCTest to ensure long-term stability.</p>
+                </div>
+                <div class="dot"></div>
+            </div>
+
+            <!-- STEP 10: Publishing -->
+            <div class="roadmap-step right">
+                <div class="step-box">
+                    <h2>App Store Mastery</h2>
+                    <p>Preparing releases, managing certificates, and publishing to Google Play & Apple App Store.</p>
+                </div>
+                <div class="dot"></div>
+            </div>
+
+            <!-- FINAL CHECKPOINT -->
+            <div class="checkpoint">
+                <div class="checkpoint-content">Ultimate Goal — Senior App Engineer</div>
+            </div>
+
+            <div style="text-align: center; margin-top: 50px;">
+                <button class="btn-solid" style="padding: 20px 50px;">Start Your Career</button>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- Essential Scripts -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js"></script>
+<script src="../../script.js"></script>
+
+<!-- Roadmap Reveal Script -->
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const steps = document.querySelectorAll('.roadmap-step');
+        const revealOnScroll = () => {
+            steps.forEach(step => {
+                const stepTop = step.getBoundingClientRect().top;
+                if (stepTop < window.innerHeight * 0.85) {
+                    step.classList.add('visible');
+                }
+            });
+        };
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll();
+    });
+</script>
+
+<script src="../footer.js"></script>
+</body>
+</html>
+

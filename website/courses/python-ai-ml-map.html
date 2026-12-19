@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="theme-color" content="#050505">
+    <link rel="icon" type="image/png" href="../../images/favicon.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python with AI & ML Roadmap | DarkSpaceSecurity</title>
+
+    <!-- Global Styles -->
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="roadmap-page.css">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<!-- Starfield Background -->
+<canvas id="space-bg"></canvas>
+<div id="vanta-bg"></div>
+
+<!-- Global Navigation -->
+<script src="../navbar.js"></script>
+
+<main class="page-content">
+    <section id="roadmap">
+        <h1 class="roadmap-title">Python AI & ML <span class="text-glow">Roadmap</span></h1>
+
+        <div class="roadmap-container">
+            <div class="line"></div>
+
+            <!-- STEP 1 -->
+            <div class="roadmap-step left">
+                <div class="step-box">
+                    <h2>Python Foundations</h2>
+                    <p>Mastering core Python syntax, data types, and functions tailored for AI development.</p>
+                </div>
+                <div class="dot"></div>
+            </div>
+
+            <!-- STEP 2 -->
+            <div class="roadmap-step right">
+                <div class="step-box">
+                    <h2>Data Analysis Stack</h2>
+                    <p>Using NumPy, Pandas, and Matplotlib for data processing and exploratory analysis.</p>
+                </div>
+                <div class="dot"></div>
+            </div>
+
+            <!-- STEP 3 -->
+            <div class="roadmap-step left">
+                <div class="step-box">
+                    <h2>Supervised Learning</h2>
+                    <p>Building predictive models using Linear Regression, Logistic Regression, and Decision Trees.</p>
+                </div>
+                <div class="dot"></div>
+            </div>
+
+            <!-- CHECKPOINT -->
+            <div class="checkpoint">
+                <div class="checkpoint-content">Checkpoint — ML Developer</div>
+            </div>
+
+            <!-- STEP 4 -->
+            <div class="roadmap-step right">
+                <div class="step-box">
+                    <h2>Unsupervised Learning</h2>
+                    <p>Clustering, Dimensionality Reduction, and pattern discovery in unlabeled data.</p>
+                </div>
+                <div class="dot"></div>
+            </div>
+
+            <!-- STEP 5 -->
+            <div class="roadmap-step left">
+                <div class="step-box">
+                    <h2>Model Tuning & Eval</h2>
+                    <p>Cross-validation, hyperparameter optimization, and advanced metrics for robust AI systems.</p>
+                </div>
+                <div class="dot"></div>
+            </div>
+
+            <!-- FINAL CHECKPOINT -->
+            <div class="checkpoint">
+                <div class="checkpoint-content">Ultimate Goal — Junior AI/ML Engineer</div>
+            </div>
+
+            <div style="text-align: center; margin-top: 50px; margin-bottom: 100px;">
+                <button class="btn-solid buy-now-trigger" style="padding: 20px 50px; font-size: 1.2rem;">Start Your AI Career</button>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- Floating WhatsApp -->
+<a href="https://wa.me/9459534453" class="whatsapp-float" target="_blank">
+    <i class="fa-brands fa-whatsapp"></i>
+</a>
+
+<!-- Essential Scripts -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js"></script>
+<script src="../../script.js"></script>
+
+<!-- Roadmap Reveal Script -->
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const steps = document.querySelectorAll('.roadmap-step');
+        const revealOnScroll = () => {
+            steps.forEach(step => {
+                const stepTop = step.getBoundingClientRect().top;
+                if (stepTop < window.innerHeight * 0.85) {
+                    step.classList.add('visible');
+                }
+            });
+        };
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll();
+    });
+</script>
+
+<script src="../footer.js"></script>
+</body>
+</html>
+

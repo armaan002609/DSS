@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="theme-color" content="#050505">
+    <link rel="icon" type="image/png" href="../../images/favicon.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Java Development | DarkSpaceSecurity</title>
+
+    <!-- Global Styles -->
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="../internships/internship.css">
+    <link rel="stylesheet" href="java-development.css">
+    <link rel="stylesheet" href="roadmap-section.css">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<!-- Starfield Background -->
+<canvas id="space-bg"></canvas>
+<div id="vanta-bg"></div>
+
+<!-- Global Navigation -->
+<script src="../navbar.js"></script>
+
+<!-- ================= HERO SECTION ================= -->
+<main class="page-content">
+    <section class="hero-container">
+        <div class="hero">
+            <div class="hero-left">
+                <h1>Java <span class="text-glow">Development</span></h1>
+                <p>
+                    Build enterprise-grade, scalable and secure Java applications with DSS — 
+                    powered by Spring Boot, Hibernate, Microservices, and cloud-native architectures.
+                </p>
+                                                                                                                                                <div class="hero-buttons">
+                    <button class="btn-solid buy-now-trigger">Enroll Now</button>
+                    <a href="#" class="btn-outline">Download Brochure</a>
+                </div>
+
+                <!-- Standard Buy Dropdown -->
+                <div class="buy-dropdown" id="buyDropdown">
+                    <div class="buy-option" data-duration="4" data-price="15000">
+                        <span>4 Weeks</span> <span>₹15,000 <i class="fas fa-chevron-right"></i></span>
+                    </div>
+                    <div class="buy-option" data-duration="8" data-price="25000">
+                        <span>8 Weeks</span> <span>₹25,000 <i class="fas fa-chevron-right"></i></span>
+                    </div>
+                    <div class="buy-option" data-duration="12" data-price="31000">
+                        <span>12 Weeks</span> <span>₹31,000 <i class="fas fa-chevron-right"></i></span>
+                    </div>
+                    <div class="buy-option" data-duration="24" data-price="50000">
+                        <span>24 Weeks</span> <span>₹50,000 <i class="fas fa-chevron-right"></i></span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-right">
+                <img decoding="async" loading="lazy" src="../../images/java.jpg" alt="Java Illustration">
+            </div>
+        </div>
+    </section>
+
+    <!-- INTRODUCTION SECTION -->
+    <section class="fs-intro pt-section">
+        <h2 class="section-title text-center">Why Choose <span class="text-glow">Java Development</span>?</h2>
+        <p class="section-subtitle text-center">
+            We build secure, scalable, enterprise-level Java applications using modern frameworks and cloud-ready architectures.
+        </p>
+
+        <div class="fs-features">
+            <div class="fs-card">
+                <i class="fa-solid fa-layer-group"></i>
+                <h3>Enterprise Solutions</h3>
+                <p>Robust Java applications designed for high performance and absolute reliability.</p>
+            </div>
+            <div class="fs-card">
+                <i class="fa-solid fa-code"></i>
+                <h3>Modern Java Stack</h3>
+                <p>Java 17+, Spring Boot, Hibernate, JPA, and RESTful API integration.</p>
+            </div>
+            <div class="fs-card">
+                <i class="fa-solid fa-gears"></i>
+                <h3>Microservices</h3>
+                <p>Scalable distributed systems using Spring Cloud, Docker, and Kubernetes.</p>
+            </div>
+            <div class="fs-card">
+                <i class="fa-solid fa-shield-halved"></i>
+                <h3>High Security</h3>
+                <p>Enterprise-standard secure coding practices, encryption, and OAuth2/JWT auth.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section class="fs-services pt-section">
+        <h2 class="section-title text-center">Our <span class="text-glow">Java</span> Services</h2>
+        <p class="section-subtitle text-center">Tailored backend and middleware solutions for modern businesses.</p>
+
+        <div class="fs-services-grid">
+            <div class="fs-service-box">
+                <i class="fa-solid fa-code icon-red"></i>
+                <h3>Backend Engineering</h3>
+                <p>High-performance backend systems built with Java & Spring Boot.</p>
+            </div>
+            <div class="fs-service-box">
+                <i class="fa-solid fa-network-wired icon-red"></i>
+                <h3>Microservices</h3>
+                <p>Modern distributed architecture using Spring Cloud and containerization.</p>
+            </div>
+            <div class="fs-service-box">
+                <i class="fa-solid fa-database icon-red"></i>
+                <h3>Data Systems</h3>
+                <p>MySQL, PostgreSQL, MongoDB with JPA, Hibernate, and optimized queries.</p>
+            </div>
+            <div class="fs-service-box">
+                <i class="fa-solid fa-cloud icon-red"></i>
+                <h3>Cloud Automation</h3>
+                <p>AWS, Azure, and private cloud deployment with full CI/CD automation.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- TECHNOLOGIES marquee -->
+    <section class="pt-section text-center pt-tools-section">
+        <h2 class="section-title">Java <span class="text-glow">Ecosystem</span></h2>
+        <p class="section-subtitle">Enterprise-ready technologies for scalable and modern applications.</p>
+        
+        <div class="tools-marquee">
+            <div class="tools-track">
+                <div class="tool-item" onclick="openToolModal('java')"><i class="fa-brands fa-java"></i><span>Java</span></div>
+                <div class="tool-item" onclick="openToolModal('spring')"><i class="fa-solid fa-leaf"></i><span>Spring Boot</span></div>
+                <div class="tool-item" onclick="openToolModal('hibernate')"><i class="fa-solid fa-database"></i><span>Hibernate</span></div>
+                <div class="tool-item" onclick="openToolModal('maven')"><i class="fa-solid fa-box-open"></i><span>Maven</span></div>
+                <div class="tool-item" onclick="openToolModal('docker')"><i class="fa-brands fa-docker"></i><span>Docker</span></div>
+                <div class="tool-item" onclick="openToolModal('aws')"><i class="fa-brands fa-aws"></i><span>AWS</span></div>
+                <div class="tool-item" onclick="openToolModal('github')"><i class="fa-brands fa-github"></i><span>GitHub</span></div>
+                <!-- duplicates -->
+                <div class="tool-item" onclick="openToolModal('java')"><i class="fa-brands fa-java"></i><span>Java</span></div>
+                <div class="tool-item" onclick="openToolModal('spring')"><i class="fa-solid fa-leaf"></i><span>Spring Boot</span></div>
+                <div class="tool-item" onclick="openToolModal('hibernate')"><i class="fa-solid fa-database"></i><span>Hibernate</span></div>
+                <div class="tool-item" onclick="openToolModal('maven')"><i class="fa-solid fa-box-open"></i><span>Maven</span></div>
+                <div class="tool-item" onclick="openToolModal('docker')"><i class="fa-brands fa-docker"></i><span>Docker</span></div>
+                <div class="tool-item" onclick="openToolModal('aws')"><i class="fa-brands fa-aws"></i><span>AWS</span></div>
+                <div class="tool-item" onclick="openToolModal('github')"><i class="fa-brands fa-github"></i><span>GitHub</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROCESS SECTION -->
+    <section class="fs-process pt-section">
+        <h2 class="section-title text-center">Development <span class="text-glow">Blueprint</span></h2>
+        <div class="fs-process-steps">
+            <div class="step-box">
+                <span class="step-number">01</span>
+                <h3>Rule Analysis</h3>
+                <p>Understanding business rules, scalability needs, and user requirements.</p>
+            </div>
+            <div class="step-box">
+                <span class="step-number">02</span>
+                <h3>Architecture</h3>
+                <p>Microservices planning, database modeling, and cloud environment strategy.</p>
+            </div>
+            <div class="step-box">
+                <span class="step-number">03</span>
+                <h3>Engineering</h3>
+                <p>Core Java development, service configuration, and security integration.</p>
+            </div>
+            <div class="step-box">
+                <span class="step-number">04</span>
+                <h3>QA & Testing</h3>
+                <p>Unit testing, load testing, and rigorous API security analysis.</p>
+            </div>
+            <div class="step-box">
+                <span class="step-number">05</span>
+                <h3>Delivery</h3>
+                <p>Automated cloud deployment with full containerization and monitoring.</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ================= ROADMAP PREVIEW SECTION ================= -->
+    <section class="roadmap-preview-section pt-section">
+        <div class="roadmap-preview-container">
+            <h2 class="section-title text-center">Development <span class="text-glow">Roadmap</span></h2>
+            <p class="section-subtitle text-center">Your step-by-step path to becoming an Enterprise Java Developer.</p>
+            
+            <div class="roadmap-timeline-line"></div>
+            
+            <div class="roadmap-preview-items">
+                <div class="roadmap-preview-item">
+                    <div class="roadmap-central-dot"></div>
+                    <div class="roadmap-content-box">
+                        <h3>Java Core & Architecture</h3>
+                        <p>Master Java Core, Object-Oriented Programming, and design patterns for scalable systems.</p>
+                    </div>
+                </div>
+                
+                <div class="roadmap-preview-item">
+                    <div class="roadmap-central-dot"></div>
+                    <div class="roadmap-content-box">
+                        <h3>Frameworks & Microservices</h3>
+                        <p>Deep dive into Spring Boot, Hibernate, and building modern Microservices architectures.</p>
+                    </div>
+                </div>
+                
+                <div class="roadmap-preview-item">
+                    <div class="roadmap-central-dot"></div>
+                    <div class="roadmap-content-box">
+                        <h3>Cloud-Native Deployment</h3>
+                        <p>Deploy enterprise applications using Docker, Kubernetes, and professional CI/CD on AWS.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="roadmap-cta">
+                <a href="java-map.html" target="_blank" class="btn-outline">View Detailed Roadmap</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section class="fs-faq pt-section">
+        <h2 class="section-title text-center">Java Course <span class="text-glow">FAQ</span></h2>
+        <div class="faq-accordion">
+            <div class="faq-item">
+                <div class="faq-header">
+                    <span>1. What Java version is covered?</span>
+                    <i class="fas fa-plus"></i>
+                </div>
+                <div class="faq-content">
+                    <p>We cover Java 17 LTS and Java 21, ensuring you are updated with the latest enterprise standards and modern syntax.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-header">
+                    <span>2. Do you teach Spring Boot?</span>
+                    <i class="fas fa-plus"></i>
+                </div>
+                <div class="faq-content">
+                    <p>Yes — Spring Boot and Spring Cloud microservices are core components of our advanced Java curriculum.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-header">
+                    <span>3. Is there deployment support?</span>
+                    <i class="fas fa-plus"></i>
+                </div>
+                <div class="faq-content">
+                    <p>Absolutely. We teach you how to containerize Java apps with Docker and deploy them on AWS using industry-standard pipelines.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-header">
+                    <span>4. Do I get certification?</span>
+                    <i class="fas fa-plus"></i>
+                </div>
+                <div class="faq-content">
+                    <p>Yes, upon successful completion, you receive a verified DSS Enterprise Java Developer certification.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tool Modal -->
+    <div id="toolModal" class="tool-modal">
+        <div class="tool-modal-content">
+            <span class="tool-close" onclick="closeToolModal()">&times;</span>
+            <div class="tool-modal-header">
+              <i id="modalIcon" class="fas fa-cog"></i>
+              <h2 id="modalTitle">Tool Name</h2>
+            </div>
+            <p id="modalDesc">Details about the tool will go here.</p>
+        </div>
+    </div>
+</main>
+
+<!-- Floating WhatsApp -->
+<a href="https://wa.me/9459534453" class="whatsapp-float" target="_blank">
+    <i class="fa-brands fa-whatsapp"></i>
+</a>
+
+<!-- Essential Scripts -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js"></script>
+<script src="../../script.js"></script>
+<script src="../internships/internship.js"></script>
+
+<script>
+    // Initialize standard buy flow
+    initBuyDropdown('java-development');
+</script>
+
+<script src="../footer.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /website/dashboard.html
+Disallow: /website/instructor-dashboard.html
+Disallow: /website/admin-dashboard.html
+Disallow: /website/login.html
+Disallow: /website/signup.html
+
+Sitemap: https://darkspacesecurity.com/sitemap.xml
